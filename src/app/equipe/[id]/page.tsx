@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: MemberPageProps) {
   const member = members.find((candidate) => candidate.id === id);
   if (!member) notFound();
 
-  return pageMetadata(member.name, member.description, memberPath(id));
+  return pageMetadata(member.name, member.currentBio ?? member.description, memberPath(id));
 }
 
 export default async function MemberPage({ params }: MemberPageProps) {
@@ -32,7 +32,7 @@ export default async function MemberPage({ params }: MemberPageProps) {
       <div>
         <header className={styles.profileCopy}>
           <h1 id="member-name">{member.name}</h1>
-          <p className="lead">{member.description}</p>
+          <p className="lead">{member.currentBio ?? member.description}</p>
           {member.links.length > 0 && <ul className={styles.socials} role="list" aria-label={`Perfis de ${member.name}`}>
             {member.links.map(({ href, label }) => <li key={href}><a className="button" href={href}>{label}</a></li>)}
           </ul>}

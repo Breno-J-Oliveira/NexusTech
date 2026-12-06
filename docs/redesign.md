@@ -59,3 +59,11 @@ A equipe ganhou seleção, setas, rotação opcional e uma janela com retrato, a
 A compilação de produção e a verificação TypeScript passaram. O ESLint passou nos arquivos do site e da suíte. No Chromium, 21 testes passaram no export com /NexusTech/. A suíte conferiu os capítulos em 1366 × 768, 1440 × 900 e 1920 × 900, além de verificar reflow até 390 px, teclado, modal, galeria sem JavaScript, abertura e replay. O axe executou sem violações nas regras A/AA aplicadas às 16 rotas.
 
 [A mudança de cor no painel do KEEPER](capturas/projetos-keeper.jpg)
+
+## Navegação e acabamento do acervo
+
+A busca do arquivo aceita termos com ou sem acentos e combina texto com tecnologia. Na Home, as setas selecionam os projetos e o endereço mantém a seleção ao recarregar. Os cases têm links para seus trechos e permitem copiar o endereço atual. A página Sobre ganhou uma linha do tempo com os cinco estudos. A 404 leva de volta ao início, ao arquivo e ao Nexly. A biografia cadastrada para cada membro aparece também na página individual.
+
+A compilação de produção, o TypeScript e o lint direcionado passaram. A suíte do Chromium passou com 24 testes no prefixo /NexusTech/. Após o último ajuste visual no acervo, foram executadas novamente as quatro checagens de filtro e layout em 1440, 768 e 390 px. O axe não encontrou violações nas regras executadas.
+
+[Busca no acervo](capturas/acervo-busca.jpg) · [Linha do tempo](capturas/sobre-linha-do-tempo.jpg) · [Índice no estudo de caso](capturas/estudo-indice.jpg) · [404 no celular](capturas/404-celular.jpg)

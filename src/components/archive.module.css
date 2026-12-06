@@ -1,0 +1,13 @@
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem 1rem; padding-block: .1rem 1.25rem; }
+.controls > div { display: grid; gap: .3rem; }
+.controls label { color: var(--muted); font-size: .8rem; font-weight: 640; }
+.controls input, .controls select, .clear {
+  min-height: 44px; max-width: 100%; padding: .55rem .72rem; border-radius: 4px;
+  border: 1px solid #626267; background: #171719; color: var(--ink); font: inherit;
+}
+.controls input { width: min(18rem, 100%); }
+.controls input:focus, .controls select:focus, .clear:hover { border-color: var(--ink); }
+.controls p { margin-inline-start: auto; min-height: 44px; display: grid; align-items: center; font-size: .8rem; white-space: nowrap; }
+.empty { border-block: 1px solid var(--line); padding: 1.15rem 0; }
+@media (max-width: 570px) { .controls > div { width: 100%; } .controls input { width: 100%; } }
+@media (scripting: none) { .controls { display: none; } }

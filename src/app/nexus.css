@@ -261,10 +261,10 @@ body { font-family: var(--body); }
   .hero-atmosphere i, .scroll-cue span, .project-presentation { animation: none; }
 }
 
-.archive-screen { display: grid; align-content: center; padding-block: clamp(1.8rem, 4vh, 3.5rem); }
+.archive-screen { display: grid; align-content: start; padding-block: clamp(1.8rem, 4vh, 3.5rem); }
 .archive-screen .page-intro { margin-bottom: clamp(1rem, 3vh, 2rem); gap: .38rem; }
 .archive-screen h1 { font-size: clamp(2.8rem, 5.7vw, 6rem); font-weight: 670; }
-.archive-screen .archive-list .archive-item {
+.archive-screen .archive-list > li > .archive-item {
   grid-template-columns: clamp(6.5rem, 14vw, 14.5rem) minmax(0,1fr);
   gap: clamp(1rem, 3vw, 3.2rem);
   padding-block: .52rem;
@@ -279,7 +279,7 @@ body { font-family: var(--body); }
 @media (max-width: 790px) {
   .archive-screen .archive-copy { display: flex; flex-direction: column; align-items: start; gap: .24rem; }
   .archive-screen .archive-copy .tech-inline { display: none; }
-  .archive-screen .archive-list .archive-item { grid-template-columns: minmax(3rem,.44fr) minmax(0, 1fr); gap: .7rem; }
+  .archive-screen .archive-list > li > .archive-item { grid-template-columns: minmax(3rem,.44fr) minmax(0, 1fr); gap: .7rem; }
 }
 
 html[data-intro-pending]::before { content: ""; position: fixed; inset: 0; z-index: 49; background: #000; pointer-events: none; }

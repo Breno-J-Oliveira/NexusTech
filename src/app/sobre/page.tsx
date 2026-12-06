@@ -1,33 +1,110 @@
-import { themeStyle } from "../../lib/theme";
 import { projects } from "../../content";
 import { ProjectImage } from "../../components/project-image";
 import { pageMetadata, projectPath, sitePath } from "../../lib/site";
+import styles from "./about-page.module.css";
 
-export const metadata = pageMetadata("Sobre", "A trajetória da NexusTech no SENAI, da experimentação com Arduino à integração de sistemas e ao TCC Nexly.", "/sobre/");
+export const metadata = pageMetadata(
+  "Sobre",
+  "A trajetória da NexusTech no SENAI, da primeira maquete ao Nexly.",
+  "/sobre/",
+);
 
 const moments = [
-  { slug: "arduino", title: "Experimentar em bancada", text: "O semáforo começou com LEDs e evoluiu para um cruzamento em maquete. Botão e sensor deram ao grupo a oportunidade de testar como o código responde ao que acontece fora da tela." },
-  { slug: "keeper", title: "Conectar interfaces e regras", text: "O Bank 24 Horas levou a equipe ao software web. Depois vieram a identidade compartilhada com NexusAuth e as três visões de um fluxo de acesso no KEEPER." },
-  { slug: "nexly", title: "Integrar a rotina no TCC", text: "No Nexly, o grupo juntou agenda, atendimentos e movimentação de insumos. O trabalho encerrou a trajetória acadêmica registrada aqui com a aprovação do TCC em 2026." },
+  {
+    slug: "keeper",
+    title: "Da bancada para a web",
+    text: "Com o Bank 24 Horas, a equipe levou a experimentação para a web e simulou uma carteira, operações e extrato. O NexusAuth, trabalho autoral de Breno, entrou no acervo para mostrar como aplicações podem compartilhar identidade. No KEEPER, a equipe reuniu portaria, identificação e administração em um fluxo de acesso.",
+  },
+  {
+    slug: "nexly",
+    title: "Uma rotina conectada no TCC",
+    text: "Para o Nexly, a equipe partiu de uma rotina concreta. Quando agenda, atendimentos e estoque ficam separados, conferir o consumo de cada serviço dá trabalho. O projeto conectou esses registros e foi aprovado como TCC do SENAI em 2026.",
+  },
 ];
 
 export default function AboutPage() {
-  return <div className="wrap section-block page-content">
-    <header className="section-intro page-intro"><p className="eyebrow">Origem e trajetória</p><h1>Sobre a NexusTech</h1>
-      <p className="lead">Breno J. Oliveira criou a NexusTech como empresa fictícia para os trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI.</p>
-    </header>
-    <div className="about-list">
-      {moments.map((moment) => {
-        const project = projects.find(({ slug }) => slug === moment.slug);
-        if (!project) return null;
-        return <section className="about-moment" key={moment.slug} data-theme={project.slug} style={themeStyle(project.theme)}>
-          <div><h2>{moment.title}</h2><p>{moment.text}</p><a className="text-link" href={sitePath(projectPath(project.slug))}>Ver {project.title} <span aria-hidden="true">↗</span></a></div>
-          <figure className="editorial-image"><ProjectImage media={project.hero} /><figcaption>{project.hero.caption}</figcaption></figure>
-        </section>;
-      })}
-    </div>
-    <div className="actions about-actions"><a className="button primary" href={sitePath("/#projetos")}>Explorar os projetos</a>
-      <a className="button" href={sitePath("/equipe/")}>Conhecer a equipe</a>
-    </div>
-  </div>;
+  const firstProject = projects.find(({ slug }) => slug === "arduino");
+
+  return (
+    <article>
+      <header className={styles.hero}>
+        <div className={`chapter-wrap ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.kicker}>Sobre a NexusTech</p>
+            <h1>Da primeira maquete ao TCC.</h1>
+            <p className={styles.lead}>
+              Breno J. Oliveira criou a NexusTech como empresa fictícia para os
+              trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI.
+            </p>
+            <p>
+              O primeiro projeto começou na bancada. Em uma maquete de cruzamento,
+              a equipe testou como LEDs, botões e sensores reagiam ao código.
+              Este acervo reúne o que desenvolvemos a partir daquela experiência.
+            </p>
+            <a className={styles.heroLink} href="#trajetoria">
+              Ver a linha do tempo <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          {firstProject && (
+            <figure className={styles.heroImage}>
+              <ProjectImage media={firstProject.hero} eager />
+              <figcaption>{firstProject.hero.caption}</figcaption>
+            </figure>
+          )}
+        </div>
+      </header>
+
+      <div className={`chapter-wrap ${styles.body}`}>
+        {moments.map((moment) => {
+          const project = projects.find(({ slug }) => slug === moment.slug);
+          if (!project) return null;
+
+          return (
+            <section className={styles.moment} key={moment.slug} aria-labelledby={`momento-${moment.slug}`}>
+              <div className={styles.momentCopy}>
+                <h2 id={`momento-${moment.slug}`}>{moment.title}</h2>
+                <p>{moment.text}</p>
+                <a href={sitePath(projectPath(project.slug))}>
+                  Ver {project.title} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <figure className={styles.momentImage}>
+                <ProjectImage media={project.hero} />
+                <figcaption>{project.hero.caption}</figcaption>
+              </figure>
+            </section>
+          );
+        })}
+
+        <section className={styles.timeline} id="trajetoria" aria-labelledby="timeline-title">
+          <header>
+            <h2 id="timeline-title">Linha do tempo</h2>
+            <p>Do Nexly ao primeiro trabalho de bancada.</p>
+          </header>
+          <ol className={styles.timelineList}>
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <a href={sitePath(projectPath(project.slug))}>
+                  <span className={styles.timelineNumber} aria-hidden="true">
+                    {String(project.order).padStart(2, "0")}
+                  </span>
+                  <span className={styles.timelineCopy}>
+                    <strong>{project.title}</strong>
+                    <span>{project.category}</span>
+                  </span>
+                  {project.date && <span className={styles.timelineDate}>{project.date.label}</span>}
+                  <span className={styles.timelineArrow} aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <nav className={styles.next} aria-label="Continue pelo acervo">
+          <a href={sitePath("/equipe/")}>Conhecer a equipe <span aria-hidden="true">↗</span></a>
+          <a href={sitePath("/projetos/")}>Abrir o arquivo de projetos <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </article>
+  );
 }

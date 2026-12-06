@@ -348,7 +348,7 @@ test("KEEPER oferece o caminho pedestre e Arduino informa a fase em texto", asyn
   await expect(pedestrian).toHaveAttribute("aria-pressed", "true");
   await expect(steps.getByRole("button").first()).not.toHaveText(vehicleFirst!);
   await page.goto(route(casePath("arduino")));
-  const phase = page.getByRole("status");
+  const phase = page.getByRole("region", { name: "Quatro versões no laboratório" }).getByRole("status");
   const advance = page.getByRole("button", { name: "Avançar fase" });
   await expect(phase).toContainText("Verde");
   await advance.focus();
@@ -391,4 +391,48 @@ test("axe verifica semântica e contraste dos modelos renderizados", async ({ pa
     const details = result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }));
     expect(details, path).toEqual([]);
   }
+});
+
+test("busca e tecnologia filtram o acervo e permitem voltar à lista completa", async ({ page }) => {
+  await page.goto(route("/projetos/"));
+  const search = page.getByRole("search", { name: "Buscar no acervo" });
+  await search.getByRole("searchbox").fill("bank");
+  await expect(search.getByRole("status")).toHaveText("1 projeto");
+  await expect(page.getByRole("heading", { name: "Bank 24 Horas" })).toBeVisible();
+  await search.getByLabel("Tecnologia", { exact: true }).selectOption("Flet");
+  await expect(page.getByText("Nenhum projeto combina com esses filtros.")).toBeVisible();
+  await search.getByRole("button", { name: "Limpar filtros" }).click();
+  await expect(search.getByRole("searchbox")).toBeFocused();
+  await expect(search.getByRole("status")).toHaveText("5 projetos");
+  await search.getByRole("searchbox").fill("semaforo inteligente");
+  await expect(page.getByRole("heading", { name: /Semáforo Inteligente/ })).toBeVisible();
+  const thumbnailWidth = await page.locator(".archive-image").evaluate((image) => image.getBoundingClientRect().width);
+  expect(thumbnailWidth).toBeLessThan(300);
+  await expect(search.getByRole("status")).toHaveText("1 projeto");
+});
+
+test("a seleção de projeto aceita setas e fica no endereço ao recarregar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(route("/?projeto=keeper#projetos"));
+  const picker = page.getByRole("list", { name: "Selecionar projeto" });
+  const keeper = picker.getByRole("button", { name: /KEEPER/ });
+  const nexusAuth = picker.getByRole("button", { name: /NexusAuth/ });
+  await expect(keeper).toHaveAttribute("aria-pressed", "true");
+  await keeper.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(nexusAuth).toHaveAttribute("aria-pressed", "true");
+  await expect(nexusAuth).toBeFocused();
+  await expect(page).toHaveURL(/projeto=nexusauth#projetos$/);
+  await page.reload();
+  await expect(nexusAuth).toHaveAttribute("aria-pressed", "true");
+});
+
+test("o índice do estudo leva ao trecho e o botão copia o endereço", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(route(casePath("nexly")));
+  await page.getByRole("navigation", { name: "Neste estudo de caso" }).getByRole("link", { name: "Tecnologia" }).click();
+  await expect(page).toHaveURL(/#tecnologia$/);
+  await page.getByRole("button", { name: "Copiar link" }).click();
+  await expect(page.getByRole("button", { name: "Link copiado" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 });

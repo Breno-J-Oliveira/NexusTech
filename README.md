@@ -40,6 +40,12 @@ Next.js com App Router exporta as rotas estáticas. React rende o conteúdo no b
 
 Para incluir um case, adicione um item em src/content/index.ts com slug único, posição na coleção, textos, mídias, tema, código e créditos. Gere versões WebP com dimensões reais em public/media/ e registre o caminho e a origem nas fontes. A Home, o arquivo, o sitemap, a navegação adjacente e os perfis de membros leem essa mesma coleção. Para cada participação, use o ID já registrado na coleção de pessoas e informe papel e contribuição específicos. Preserve o histórico de atribuição em docs/fontes-e-creditos.md. Os perfis públicos apresentam as pessoas e os projetos relacionados. A descrição profissional do carrossel fica na coleção currentBios do mesmo arquivo. O manifesto src/content/about-gallery.ts concentra as quatro imagens, legendas e respectivos créditos da seção Sobre. Cadastre GitHub e LinkedIn confirmados na coleção memberLinks de src/content/members.ts.
 
+## Navegação do acervo
+
+A página Projetos permite buscar por nome, tema ou tecnologia. Na Home, os botões do painel respondem às setas, Home e End. O endereço preserva a seleção, por exemplo /?projeto=keeper#projetos. Cada estudo tem um índice de trechos e um botão para copiar o endereço atual.
+
+A biografia em currentBios é usada no carrossel e no perfil individual. Enquanto esse campo estiver vazio, as duas páginas mostram a apresentação acadêmica.
+
 ## Preparação para publicar
 
 O workflow de CI testa as exportações raiz e GitHub Pages. A publicação usa um workflow separado, acionado manualmente. Depois da autorização de publicação e da revisão de mídia, configure GitHub Pages para usar GitHub Actions e execute o workflow de publicação na referência aprovada. Para outro domínio, altere NEXT_PUBLIC_SITE_URL no workflow. Esse valor controla o prefixo, canonicals, sitemap, URLs sociais e páginas de compatibilidade. Em outros hosts, sirva out/ e configure 404.html como página de erro com status 404.

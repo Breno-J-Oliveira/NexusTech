@@ -1,11 +1,30 @@
 import Image from "next/image";
-import { sitePath } from "../lib/site";
+import { projectPath, sitePath } from "../lib/site";
+import styles from "./not-found.module.css";
 
 export default function NotFound() {
-  return <div className="wrap section-block page-content error-page">
-    <Image unoptimized src={sitePath("/media/nexustech-monogram.webp")} alt="" width={90} height={90} />
-    <p className="eyebrow">Erro 404</p><h1>Página não encontrada</h1>
-    <p className="lead">O endereço informado não está disponível no acervo.</p>
-    <div className="actions"><a className="button primary" href={sitePath("/")}>Voltar ao início</a><a className="button" href={sitePath("/projetos/")}>Ver projetos</a></div>
-  </div>;
+  return (
+    <section className={`chapter ${styles.screen}`} aria-labelledby="not-found-title">
+      <div className={`chapter-wrap ${styles.grid}`}>
+        <div className={styles.copy}>
+          <p className={styles.code}>Erro 404</p>
+          <h1 id="not-found-title">Página não encontrada</h1>
+          <p>Esse endereço não existe no acervo da NexusTech.</p>
+          <nav className={styles.links} aria-label="Voltar ao acervo">
+            <a href={sitePath("/projetos/")}>Ver projetos <span aria-hidden="true">↗</span></a>
+            <a href={sitePath(projectPath("nexly"))}>Conhecer o Nexly <span aria-hidden="true">↗</span></a>
+            <a href={sitePath("/")}>Voltar ao início <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+        <Image
+          className={styles.mark}
+          unoptimized
+          src={sitePath("/media/nexus-mark.webp")}
+          alt=""
+          width={107}
+          height={117}
+        />
+      </div>
+    </section>
+  );
 }

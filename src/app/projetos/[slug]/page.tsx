@@ -5,6 +5,7 @@ import type { Media } from "../../../content/types";
 import { pageMetadata, projectPath, sitePath } from "../../../lib/site";
 import { members, memberPath } from "../../../content/members";
 import { ProjectImage } from "../../../components/project-image";
+import { CopyCaseLink } from "../../../components/case/copy-case-link";
 import { CaseGallery } from "../../../components/case/CaseGallery";
 import { CaseChapters, SignalDemo } from "../../../components/case/CaseChapters";
 import styles from "../../../components/case/case.module.css";
@@ -55,7 +56,7 @@ export default async function CasePage({ params }: CasePageProps) {
   const mediaWithPaths = (media: Media) => ({ ...media, src: sitePath(media.src) });
 
   return (
-    <article className={styles.case} data-theme={project.slug}>
+    <article className={styles.case} data-theme={project.slug} style={{ "--accent": project.theme.accent } as CSSProperties}>
       <div className="wrap">
         <nav aria-label="Caminho da página" className={styles.breadcrumb}>
           <ol>
@@ -72,6 +73,7 @@ export default async function CasePage({ params }: CasePageProps) {
             <p className={styles.context}>{project.context}{project.date && !project.context.includes(project.date.label) && ` · ${project.date.label}`}</p>
             <div className={styles.actions}>
               <a className="button" href={project.repo}>Ver código no GitHub <span aria-hidden="true">↗</span></a>
+              <CopyCaseLink />
               {project.links?.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
             </div>
           </div>
@@ -80,6 +82,14 @@ export default async function CasePage({ params }: CasePageProps) {
             {project.secondary && <CaseImage media={project.secondary} />}
           </div>
         </header>
+
+        <nav className={styles.caseIndex} aria-label="Neste estudo de caso">
+          <a href="#problema">Problema</a>
+          {project.steps.length > 0 && <a href="#fluxo">Demonstração</a>}
+          <a href="#tecnologia">Tecnologia</a>
+          {project.gallery.length > 0 && <a href="#galeria">Galeria</a>}
+          <a href="#equipe-projeto">Equipe</a>
+        </nav>
 
         <section className={styles.section} aria-labelledby="problema">
           <h2 id="problema">O problema</h2>

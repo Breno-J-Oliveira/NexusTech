@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { projects } from "../content";
 import { TeamScreen } from "../components/team-screen";
 import { AboutScreen } from "../components/about-screen";
 import { Opening } from "../components/home-motion";
@@ -33,7 +34,8 @@ export default function Home() {
       <a className="scroll-cue" href="#projetos" aria-label="Descer até Projetos"><span aria-hidden="true">↓</span></a>
     </section>
 
-    <ProjectScreen />
+    <ProjectScreen projects={projects.map(({ slug, title, category, date, summary, theme, hero, repo }) =>
+      ({ slug, title, category, date, summary, theme, hero, repo }))} />
     <TeamScreen />
     <AboutScreen />
   </div>;

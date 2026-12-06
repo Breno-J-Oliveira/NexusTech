@@ -1,12 +1,40 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import { projects } from "../content";
+import { useRef, useSyncExternalStore, type CSSProperties } from "react";
+import type { Project } from "../content/types";
 import { projectPath, sitePath } from "../lib/site";
 import { ProjectImage } from "./project-image";
 
-export function ProjectScreen() {
-  const [index, select] = useState(0);
+type ScreenProject = Pick<Project, "slug" | "title" | "category" | "date" | "summary" | "theme" | "hero" | "repo">;
+const selectionEvent = "nexustech:project";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(selectionEvent, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(selectionEvent, callback);
+  };
+}
+
+function selectedSlug() {
+  return new URLSearchParams(window.location.search).get("projeto");
+}
+
+export function ProjectScreen({ projects }: { projects: readonly ScreenProject[] }) {
+  const slug = useSyncExternalStore(subscribe, selectedSlug, () => null);
+  const index = Math.max(0, projects.findIndex((item) => item.slug === slug));
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function select(position: number) {
+    const target = projects[position];
+    if (!target || position === index) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("projeto", target.slug);
+    url.hash = "projetos";
+    window.history.replaceState(window.history.state, "", url);
+    window.dispatchEvent(new Event(selectionEvent));
+  }
   const project = projects[index];
   const theme = { "--project-glow": project.theme.accent } as CSSProperties;
   return <section id="projetos" className="chapter project-chapter" aria-labelledby="projects-title" style={theme}>
@@ -18,7 +46,19 @@ export function ProjectScreen() {
       <div className="project-console">
         <ol className="project-picker" aria-label="Selecionar projeto">
           {projects.map((item, position) => <li key={item.slug}>
-            <button type="button" onClick={() => select(position)} aria-pressed={position === index}
+            <button ref={(element) => { buttons.current[position] = element; }} type="button"
+              onClick={() => select(position)} aria-pressed={position === index}
+              onKeyDown={(event) => {
+                const offsets: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+                const offset = offsets[event.key];
+                const next = event.key === "Home" ? 0 : event.key === "End" ? projects.length - 1
+                  : offset ? (position + offset + projects.length) % projects.length : null;
+                if (next === null) return;
+                event.preventDefault();
+                select(next);
+                buttons.current[next]?.focus({ preventScroll: true });
+                buttons.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+              }}
               style={{ "--picker-glow": item.theme.accent } as CSSProperties}>
               <span>{String(position + 1).padStart(2, "0")}</span>
               <strong>{item.title}</strong><span aria-hidden="true">›</span>
