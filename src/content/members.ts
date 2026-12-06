@@ -14,6 +14,9 @@ export const memberLinks: Readonly<Partial<Record<string, readonly SocialLink[]>
   breno: [{ label: "GitHub", href: github }, { label: "LinkedIn", href: linkedin }],
 };
 
+// Add professional updates here once confirmed by each participant.
+const currentBios: Partial<Record<string, string>> = {};
+
 export const members = people
   .filter((person) => person.kind === "participante")
   .map(({ id, name, initials, founder }) => ({
@@ -21,6 +24,7 @@ export const members = people
     name,
     initials,
     portrait: portraits[id],
+    currentBio: currentBios[id],
     description: founder
       ? "Breno criou a NexusTech para os trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI."
       : `${name} participou dos projetos do curso Técnico em Desenvolvimento de Sistemas reunidos neste acervo.`,

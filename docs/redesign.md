@@ -41,3 +41,21 @@ Cinco retratos identificados no material legado foram usados na prévia. Felipe 
 - Os 15 testes Chromium passaram na exportação com /NexusTech/. A suíte cobriu as 16 rotas, âncoras da Home, teclado, galeria, perfis, abertura, movimento reduzido e navegação sem JavaScript. O axe reportou zero violações nas regras A/AA executadas.
 - A inspeção usou desktop de 1440 px e celular de 390 px. A suíte também verificou transbordamento a 768 px.
 - [Home completa](capturas/home-completa.jpg) · [Home no celular](capturas/home-celular.jpg) · [Projetos](capturas/projetos.jpg) · [Equipe](capturas/equipe.jpg) · [Sobre](capturas/sobre.jpg)
+
+## Terceira revisão · desktop em tela cheia
+
+O cabeçalho agora é sólido e ocupa toda a largura. A marca fica em linha no primeiro capítulo, com uma única seta de navegação. O filme de abertura dura 9,6 segundos. Partículas convergem para o monograma e um brilho percorre o símbolo antes da transição para a Home. Pular e rever são ações explícitas. A preferência de movimento reduzido mantém a Home acessível diretamente.
+
+Os cinco projetos compartilham um painel com seleção direta, transição de cor e visual do projeto. O índice independente lista as cinco entradas em linhas compactas. Os estudos de caso terminam em cartões de navegação com miniaturas e cor do projeto seguinte.
+
+A equipe ganhou seleção, setas, rotação opcional e uma janela com retrato, apresentação e links confirmados. A galeria do Sobre tem uma imagem principal e três miniaturas. As quatro imagens atuais são artefatos do acervo. As fotos definitivas podem ser cadastradas em src/content/about-gallery.ts. A apresentação acadêmica continua sendo exibida até que a atuação atual esteja cadastrada em currentBios.
+
+- [Filme, partículas](capturas/abertura-particulas.jpg) · [Filme, monograma](capturas/abertura-monograma.jpg)
+- [Home](capturas/home.jpg) · [Celular](capturas/home-celular.jpg) · [Home completa](capturas/home-completa.jpg)
+- [Projetos](capturas/projetos.jpg) · [Equipe](capturas/equipe.jpg) · [Janela do perfil](capturas/perfil-janela.jpg) · [Sobre](capturas/sobre.jpg) · [Rodapé](capturas/rodape.jpg)
+
+### Validação da terceira revisão
+
+A compilação de produção e a verificação TypeScript passaram. O ESLint passou nos arquivos do site e da suíte. No Chromium, 21 testes passaram no export com /NexusTech/. A suíte conferiu os capítulos em 1366 × 768, 1440 × 900 e 1920 × 900, além de verificar reflow até 390 px, teclado, modal, galeria sem JavaScript, abertura e replay. O axe executou sem violações nas regras A/AA aplicadas às 16 rotas.
+
+[A mudança de cor no painel do KEEPER](capturas/projetos-keeper.jpg)

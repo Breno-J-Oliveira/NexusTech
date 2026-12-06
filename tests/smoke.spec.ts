@@ -21,38 +21,74 @@ const memberPath = (id: string) => `/equipe/${id}/`;
 const mainRoutes = ["/", "/projetos/", "/equipe/", "/sobre/", ...slugs.map(casePath), ...Object.keys(members).map(memberPath)];
 const internalPaths = (links: Element[]) => links.map((link) => link.getAttribute("href"));
 
-test("home e arquivo compartilham a ordem canônica e abrem o código", async ({ page }) => {
+test("home seleciona os cinco projetos na ordem canônica e abre o case", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(route("/"));
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("NexusTech");
-  await expect(page.getByText(/equipe do SENAI/i)).toBeVisible();
+  await page.goto(route("/"), { waitUntil: "domcontentloaded" });
+  const lockup = page.locator(".brand-lockup");
+  await expect(lockup.getByRole("heading", { level: 1 })).toHaveText("NexusTech");
+  await expect(lockup.locator("img")).toHaveAttribute("src", route("/media/nexus-mark.webp"));
+  const hero = page.getByRole("region", { name: "NexusTech", exact: true });
+  await expect(hero.getByRole("link")).toHaveCount(1);
+  await expect(hero.getByRole("button")).toHaveCount(0);
+  await expect(hero.locator("p")).toHaveCount(0);
   const navigation = page.getByRole("navigation", { name: "Navegação principal" });
   expect(await navigation.getByRole("link").evaluateAll(internalPaths)).toEqual(["#projetos", "#equipe", "#sobre"]);
-  for (const section of ["projetos", "equipe", "sobre"]) {
-    await expect(page.locator(`section#${section}`)).toBeVisible();
-  }
-  await page.getByRole("link", { name: "Explorar projetos", exact: true }).click();
+  await hero.getByRole("link", { name: "Descer até Projetos" }).click();
   await page.waitForURL((url) => url.hash === "#projetos");
   await expect(navigation.getByRole("link", { name: "Projetos" })).toHaveAttribute("aria-current", "location");
   const showcase = page.locator("#projetos");
-  const featured = showcase.getByRole("article");
-  await expect(featured.getByRole("heading", { name: "Nexly" })).toBeVisible();
-  await expect(featured.getByRole("link", { name: "Código no GitHub" })).toHaveAttribute("href", "https://github.com/Breno-J-Oliveira/Nexly");
+  const picker = showcase.getByRole("list", { name: "Selecionar projeto" });
+  const choices = picker.getByRole("button");
+  await expect(choices).toHaveText([/Nexly/, /KEEPER/, /NexusAuth/, /Bank 24 Horas/, /Arduino/]);
+  const presentation = showcase.getByRole("article");
+  await expect(presentation.getByRole("heading", { name: "Nexly" })).toBeVisible();
   const paths = slugs.map((slug) => route(casePath(slug)));
-  const gridLinks = showcase.getByRole("list").getByRole("link");
-  expect(await gridLinks.evaluateAll(internalPaths)).toEqual(paths.slice(1));
-  await featured.getByRole("link", { name: "Conhecer o Nexly" }).click();
+  for (const [index, path] of paths.entries()) {
+    const choice = choices.nth(index);
+    await choice.focus();
+    await page.keyboard.press("Enter");
+    await expect(choice).toHaveAttribute("aria-pressed", "true");
+    await expect(picker.getByRole("button", { pressed: true })).toHaveCount(1);
+    await expect(presentation.getByRole("link", { name: "Ver projeto" })).toHaveAttribute("href", path);
+  }
+  await choices.first().click();
+  await expect(presentation.getByRole("link", { name: "Código" })).toHaveAttribute("href", "https://github.com/Breno-J-Oliveira/Nexly");
+  await presentation.getByRole("link", { name: "Ver projeto" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nexly");
   await expect(page.getByRole("link", { name: "Ver código no GitHub" }).first()).toHaveAttribute("href", "https://github.com/Breno-J-Oliveira/Nexly");
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nexly");
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("NexusTech");
-  await page.goto(route("/projetos/"));
+  await showcase.getByRole("link", { name: "Ver índice completo" }).click();
   await expect(page.getByRole("navigation", { name: "Navegação principal" }).getByText("Projetos")).toHaveAttribute("aria-current", "page");
   const items = page.getByRole("main").getByRole("list").getByRole("link");
   expect(await items.evaluateAll(internalPaths)).toEqual(paths);
 });
+
+for (const [width, height] of [[1366, 768], [1440, 900], [1920, 900]]) {
+  test(`capítulos cabem sob o cabeçalho a ${width}×${height} ao seguir âncoras`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width, height });
+    await page.goto(route("/"), { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    const navigation = page.getByRole("navigation", { name: "Navegação principal" });
+    const sections = [[".hero-chapter", ""], ["#projetos", "Projetos"], ["#equipe", "Equipe"], ["#sobre", "Sobre"]];
+    for (const [selector, label] of sections) {
+      if (label) {
+        await navigation.getByRole("link", { name: label }).click();
+        await expect(navigation.getByRole("link", { name: label })).toHaveAttribute("aria-current", "location");
+      }
+      const geometry = await page.locator(selector).evaluate((chapter) => {
+        const header = document.querySelector("body > header")!;
+        const box = chapter.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, headerBottom: header.getBoundingClientRect().bottom, height: window.innerHeight };
+      });
+      expect(Math.abs(geometry.top - geometry.headerBottom), `topo ${selector}: ${JSON.stringify(geometry)}`).toBeLessThanOrEqual(2);
+      expect(geometry.bottom, `base ${selector}: ${JSON.stringify(geometry)}`).toBeLessThanOrEqual(geometry.height + 2);
+    }
+  });
+}
 
 test("cases, títulos, canonical, capa e links legados funcionam na exportação", async ({ page, request }) => {
   const titles = new Set<string>();
@@ -93,7 +129,7 @@ test("cases, títulos, canonical, capa e links legados funcionam na exportação
   const missing = await page.goto(route("/projetos/rota-inexistente/"));
   expect(missing?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/não encontrada/i);
-  await expect(page.getByRole("link", { name: "Voltar ao início" })).toHaveAttribute("href", route("/"));
+  await expect(page.getByRole("main").getByRole("link", { name: "Voltar ao início" })).toHaveAttribute("href", route("/"));
 });
 
 for (const width of [1440, 768, 390]) {
@@ -102,6 +138,7 @@ for (const width of [1440, 768, 390]) {
     page.on("pageerror", (error) => issues.push(error.message));
     page.on("console", (message) => { if (message.type() === "error") issues.push(message.text()); });
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const path of mainRoutes) {
       await page.goto(route(path), { waitUntil: "networkidle" });
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -118,7 +155,7 @@ for (const width of [1440, 768, 390]) {
 test("menu móvel abre as âncoras e devolve o foco ao fechar com Escape", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(route("/"));
+  await page.goto(route("/"), { waitUntil: "domcontentloaded" });
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
   const menu = page.getByText("Menu", { exact: true });
@@ -137,15 +174,14 @@ test("menu móvel abre as âncoras e devolve o foco ao fechar com Escape", async
   await page.keyboard.press("Enter");
   await page.waitForURL((url) => url.pathname === route("/") && url.hash === "#equipe");
   await expect(navigation).toBeHidden();
-  await expect(page.getByRole("heading", { name: "A equipe NexusTech" })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Equipe NexusTech" })).toBeInViewport();
 });
 
-test("sete perfis exibem projetos relacionados, retratos autorizados e links documentados", async ({ page }) => {
+test("sete perfis exibem projetos relacionados, retratos e links documentados", async ({ page }) => {
   const profilePaths = Object.keys(members).map((id) => route(memberPath(id)));
-  await page.goto(route("/"));
-  const showcase = page.locator("#equipe");
-  expect(await showcase.getByRole("list").getByRole("link").evaluateAll(internalPaths)).toEqual(profilePaths);
-  await showcase.getByRole("link", { name: "Conhecer a equipe" }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(route("/"), { waitUntil: "domcontentloaded" });
+  await page.locator("#equipe").getByRole("link", { name: "Ver todos os perfis" }).click();
   const directory = page.getByRole("main");
   await expect(directory.getByRole("heading", { level: 1 })).toHaveText("Equipe NexusTech");
   expect(await directory.getByRole("list").getByRole("link").evaluateAll(internalPaths)).toEqual(profilePaths);
@@ -181,39 +217,103 @@ test("sete perfis exibem projetos relacionados, retratos autorizados e links doc
   }
 });
 
-test("abertura termina sozinha e não repete na sessão", async ({ page }) => {
-  await page.goto(route("/"), { waitUntil: "domcontentloaded" });
-  const intro = page.locator(".opening");
-  await expect(intro).toHaveAttribute("hidden", "");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("NexusTech");
-  expect(await page.evaluate(() => sessionStorage.getItem("nexustech-intro-seen"))).toBe("1");
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(intro).toHaveAttribute("hidden", "", { timeout: 1_200 });
+test("equipe alterna manualmente e o perfil modal devolve o foco", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(route("/#equipe"));
+  const showcase = page.locator("#equipe");
+  const list = showcase.getByRole("list", { name: "Selecionar integrante" });
+  const choices = list.getByRole("button");
+  await expect(choices).toHaveCount(Object.keys(members).length);
+  for (const [index, name] of Object.values(members).entries()) {
+    await expect(choices.nth(index)).toHaveAccessibleName(name);
+  }
+  await expect(choices.first()).toHaveAttribute("aria-pressed", "true");
+  await showcase.getByRole("button", { name: "Pessoa anterior" }).click();
+  await expect(choices.last()).toHaveAttribute("aria-pressed", "true");
+  await showcase.getByRole("button", { name: "Próxima pessoa" }).click();
+  await expect(choices.first()).toHaveAttribute("aria-pressed", "true");
+  await list.getByRole("button", { name: "Gustavo Barreto" }).click();
+  const trigger = showcase.getByRole("button", { name: "Ver perfil" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const dialog = showcase.getByRole("dialog", { name: "Gustavo Barreto" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Abrir página individual" })).toHaveAttribute("href", route(memberPath("gustavo")));
+  await expect(dialog.getByRole("button", { name: "Fechar perfil" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
 
+test("galeria Sobre tem uma imagem principal e três miniaturas sem JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 1440, height: 900 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(route("/#sobre"));
+    const gallery = page.getByRole("group", { name: "Selecionar imagem do acervo NexusTech" });
+    const choices = gallery.getByRole("radio");
+    await expect(choices).toHaveCount(4);
+    const layout = async () => gallery.locator("figure").evaluateAll((figures) => figures.map((figure) => {
+      const box = figure.getBoundingClientRect();
+      return { top: box.top, width: box.width };
+    }));
+    const firstLayout = await layout();
+    await expect(choices.first()).toBeChecked();
+    expect(firstLayout[0].width).toBeGreaterThan(firstLayout[1].width * 2);
+    expect(firstLayout[1].top).toBeGreaterThan(firstLayout[0].top);
+    expect(firstLayout.slice(1).every(({ top }) => Math.abs(top - firstLayout[1].top) < 2)).toBe(true);
+    await choices.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(choices.nth(1)).toBeChecked();
+    const nextLayout = await layout();
+    expect(nextLayout[1].width).toBeGreaterThan(nextLayout[0].width * 2);
+    expect(nextLayout[0].top).toBeGreaterThan(nextLayout[1].top);
+    expect(nextLayout.filter((_geometry, index) => index !== 1).every(({ top }) => Math.abs(top - nextLayout[0].top) < 2)).toBe(true);
+  } finally {
+    await context.close();
+  }
+});
+
+test("filme toca por cerca de 9,6 segundos e permite replay e pular", async ({ page }) => {
+  await page.goto(route("/"), { waitUntil: "domcontentloaded" });
+  const film = page.getByRole("region", { name: "Abertura da NexusTech" });
+  await expect(film).toBeVisible();
+  const shown = Date.now();
+  await expect(film).toHaveCount(0, { timeout: 15_000 });
+  expect(Date.now() - shown).toBeGreaterThan(8_000);
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(film).toHaveCount(0);
+  await page.getByRole("contentinfo").getByRole("button", { name: "Rever abertura" }).click();
+  await expect(film).toBeVisible();
+  await film.getByRole("button", { name: "Pular abertura" }).click();
+  await expect(film).toHaveCount(0);
+});
+
+test("replay do rodapé em um case leva à abertura na Home", async ({ page }) => {
+  await page.goto(route(casePath("nexly")));
+  await page.getByRole("contentinfo").getByRole("link", { name: "Rever abertura" }).click();
+  const film = page.getByRole("region", { name: "Abertura da NexusTech" });
+  await expect(film).toBeVisible();
+  await film.getByRole("button", { name: "Pular abertura" }).click();
+  await expect(film).toHaveCount(0);
+});
 for (const key of ["Escape", "Tab"]) {
-  test(`abertura respeita ${key} antes do fim da animação`, async ({ page }) => {
-    await page.addInitScript(() => {
-      document.addEventListener("DOMContentLoaded", () => {
-        const style = document.createElement("style");
-        style.textContent = ".opening { animation-delay: 30s !important; }";
-        document.head.append(style);
-      });
-    });
+  test(`abertura respeita ${key} antes do fim do filme`, async ({ page }) => {
     await page.goto(route("/"), { waitUntil: "networkidle" });
-    const intro = page.locator(".opening");
-    await expect(intro).toBeVisible();
+    const film = page.getByRole("region", { name: "Abertura da NexusTech" });
+    await expect(film).toBeVisible();
     await page.keyboard.press(key);
-    await expect(intro).toHaveAttribute("hidden", "");
+    await expect(film).toHaveCount(0);
     if (key === "Tab") await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
   });
 }
 
-test("abertura é omitida com movimento reduzido", async ({ page }) => {
+test("filme e replay são omitidos com movimento reduzido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(route("/"), { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".opening")).toHaveCSS("display", "none");
-  await expect(page.getByRole("link", { name: "Explorar projetos" })).toBeVisible();
+  await page.goto(route("/"), { waitUntil: "networkidle" });
+  await expect(page.locator(".brand-film")).toHaveCount(0);
+  await expect(page.getByRole("contentinfo").getByRole("button", { name: "Rever abertura" })).toBeHidden();
+  await expect(page.getByRole("link", { name: "Descer até Projetos" })).toBeVisible();
 });
 
 test("etapas e galeria do Nexly respeitam teclado, foco e movimento reduzido", async ({ page }) => {
@@ -262,11 +362,13 @@ test("navegação, etapas e links de imagem permanecem disponíveis sem JavaScri
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   try {
     const page = await context.newPage();
-    await page.goto(route("/"));
-    await expect(page.locator(".opening")).toBeHidden();
-    await page.getByRole("link", { name: "Explorar projetos" }).click();
+    await page.goto(route("/"), { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".brand-film")).toHaveCount(0);
+    await page.getByRole("link", { name: "Descer até Projetos" }).click();
     await page.waitForURL((url) => url.hash === "#projetos");
-    await page.getByRole("link", { name: "Conhecer o Nexly" }).click();
+    const showcase = page.locator("#projetos");
+    await expect(showcase.getByRole("list", { name: "Selecionar projeto" })).toBeHidden();
+    await showcase.getByRole("link", { name: "Nexly", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Conferir movimentação" })).toBeVisible();
     const image = page.getByRole("link", { name: /ampliar imagem/i }).first();
     await image.click();
@@ -282,6 +384,7 @@ test("navegação, etapas e links de imagem permanecem disponíveis sem JavaScri
 });
 
 test("axe verifica semântica e contraste dos modelos renderizados", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const path of mainRoutes) {
     await page.goto(route(path));
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

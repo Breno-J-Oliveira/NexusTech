@@ -7,8 +7,8 @@
   --muted: #b1b8c6;
   --line: #343a46;
   --radius: 14px;
-  --heading: "Space Grotesk Variable", system-ui, sans-serif;
-  --body: "Geist Variable", system-ui, sans-serif;
+  --heading: "Manrope Variable", "Segoe UI", sans-serif;
+  --body: "Manrope Variable", "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

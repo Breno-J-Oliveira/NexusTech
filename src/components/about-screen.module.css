@@ -1,0 +1,231 @@
+.screen {
+  --about-paper: #ecece8;
+  --about-ink: #181a17;
+  --about-muted: #4b5049;
+  --about-rule: #a2a59b;
+  background: var(--about-paper);
+  color: var(--about-ink);
+  color-scheme: light;
+  display: grid;
+  align-items: center;
+  font-family: "Manrope Variable", Manrope, system-ui, sans-serif;
+  padding-block: clamp(2rem, 4vw, 4.5rem);
+}
+
+.inner {
+  width: min(100% - clamp(2.25rem, 8vw, 9rem), 88rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(2.25rem, 5.5vw, 7rem);
+}
+
+.copy {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: clamp(.9rem, 2vw, 1.6rem);
+}
+
+.copy h2 {
+  max-width: 11ch;
+  margin-block: 0 .32rem;
+  font-family: inherit;
+  font-size: clamp(2.65rem, 5.8vw, 6.2rem);
+  font-weight: 775;
+  line-height: .95;
+  letter-spacing: -.078em;
+  text-wrap: initial;
+}
+
+.copy p {
+  max-width: 44ch;
+  color: var(--about-muted);
+  line-height: 1.58;
+}
+
+.copy .sectionLabel {
+  color: var(--about-ink);
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.copy .lead {
+  color: var(--about-ink);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 590;
+}
+
+.gallery {
+  min-width: 0;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  align-items: start;
+}
+
+.item {
+  position: relative;
+  min-width: 0;
+}
+
+.item:has(input:checked) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.image {
+  display: grid;
+  min-width: 0;
+  background: #d9dad4;
+  cursor: pointer;
+  transition: background .16s;
+}
+
+.item[data-fit="mark"] .image {
+  background: #141614;
+  color: #eeeee9;
+}
+
+.image img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.item[data-fit="mark"] img {
+  object-fit: contain;
+  padding: .68rem;
+}
+
+.item:has(input:checked) img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.item:has(input:checked)[data-fit="cover"] img {
+  object-fit: cover;
+  object-position: 50% 59%;
+}
+
+.item:has(input:checked)[data-fit="mark"] img {
+  padding: clamp(2.4rem, 7vw, 6.2rem);
+}
+
+.item:not(:has(input:checked)) .caption,
+.item:has(input:checked) .thumbnailLabel {
+  display: none;
+}
+
+.item:not(:has(input:checked)) .image:hover {
+  background: #c8cac1;
+}
+
+.item[data-fit="mark"]:not(:has(input:checked)) .image:hover {
+  background: #292c27;
+}
+
+.thumbnailLabel {
+  padding: .45rem .55rem;
+  font-size: clamp(.68rem, 1.05vw, .86rem);
+  font-weight: 740;
+  line-height: 1.35;
+}
+
+.caption {
+  min-height: 2.05rem;
+  padding-block-start: .48rem;
+  color: var(--about-muted);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.image:focus-visible,
+.item input:focus-visible + .image,
+.rule a:focus-visible {
+  outline: 2px solid var(--about-ink);
+  outline-offset: 4px;
+}
+
+.rule {
+  border-top: 1px solid var(--about-rule);
+  margin-block-start: clamp(1.65rem, 3.8vw, 3.4rem);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rule a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: clamp(.9rem, 2vw, 2.2rem);
+  color: var(--about-ink);
+  font-size: .93rem;
+  font-weight: 750;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+
+.rule a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .copy h2 {
+    max-width: 13ch;
+    font-size: clamp(2.55rem, 9vw, 4.2rem);
+  }
+
+  .images {
+    gap: .55rem;
+  }
+
+  .rule {
+    justify-content: stretch;
+  }
+
+  .rule a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}
+
+.screen { padding-block: clamp(1.75rem, 4.2vh, 3.5rem); }
+.inner { width: min(calc(100% - var(--gutter) * 2), 1710px); }
+.copy h2 { font-weight: 710; font-size: clamp(2.7rem, 5.65vw, 6.05rem); }
+.images { gap: .65rem; }
+.image img { aspect-ratio: 2.8 / 1; }
+.item:has(input:checked) img { aspect-ratio: auto; block-size: clamp(13.5rem, 43vh, 31rem); }
+.rule { margin-block-start: clamp(1rem, 2.7vh, 2rem); }
+@media (max-width: 760px) { .item:has(input:checked) img { block-size: clamp(11rem, 28vh, 18rem); } }

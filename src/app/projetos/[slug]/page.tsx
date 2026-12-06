@@ -4,6 +4,7 @@ import { projects } from "../../../content";
 import type { Media } from "../../../content/types";
 import { pageMetadata, projectPath, sitePath } from "../../../lib/site";
 import { members, memberPath } from "../../../content/members";
+import { ProjectImage } from "../../../components/project-image";
 import { CaseGallery } from "../../../components/case/CaseGallery";
 import { CaseChapters, SignalDemo } from "../../../components/case/CaseChapters";
 import styles from "../../../components/case/case.module.css";
@@ -141,19 +142,18 @@ export default async function CasePage({ params }: CasePageProps) {
           </div>
         </section>
 
-        <nav className={styles.adjacent} aria-label="Navegar entre projetos">
-          {newer && (
-            <a href={sitePath(projectPath(newer.slug))} style={{ "--next-accent": "#dedede" } as CSSProperties}>
-              <span>← Projeto mais novo</span>
-              <strong>{newer.title}</strong>
-            </a>
-          )}
-          {older && (
-            <a href={sitePath(projectPath(older.slug))} style={{ "--next-accent": "#dedede" } as CSSProperties}>
-              <span>Projeto mais antigo →</span>
-              <strong>{older.title}</strong>
-            </a>
-          )}
+        <nav className={styles.moreCases} aria-label="Navegar entre projetos">
+          <header><h2>Explore outros projetos</h2><a href={sitePath("/projetos/")}>Ver o acervo <span aria-hidden="true">↗</span></a></header>
+          <div className={styles.adjacent}>
+            {[newer, older].flatMap((next) => next ? [next] : []).map((next) => (
+              <a key={next.slug} href={sitePath(projectPath(next.slug))} style={{ "--next-accent": next.theme.accent } as CSSProperties}>
+                <div><ProjectImage media={next.hero} decorative /></div>
+                <span>{next.category}</span>
+                <strong>{next.title}</strong>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </nav>
       </div>
     </article>
