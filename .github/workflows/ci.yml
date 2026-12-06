@@ -1,0 +1,31 @@
+name: Verificação
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: raiz
+            site_url: ""
+          - nome: github-pages
+            site_url: https://breno-j-oliveira.github.io/NexusTech
+    name: Exportação · ${{ matrix.nome }}
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke

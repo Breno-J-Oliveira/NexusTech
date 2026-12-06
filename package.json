@@ -1,0 +1,39 @@
+{
+  "name": "nexustech",
+  "version": "1.0.0",
+  "description": "Acervo acadêmico de projetos da NexusTech",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/legacy-routes.mjs",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "preview": "node scripts/serve-static.mjs",
+    "test:smoke": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Breno-J-Oliveira/NexusTech.git"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "motion": "12.43.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
