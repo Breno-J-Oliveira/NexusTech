@@ -1,65 +1,89 @@
-import { themeStyle } from "../lib/theme";
-import { people, projects } from "../content";
+import Image from "next/image";
+import { projects } from "../content";
 import { ProjectImage } from "../components/project-image";
-import { ProjectRail } from "../components/project-rail";
+import { MemberShowcase } from "../components/member-showcase";
+import { Opening, ScrollEffects } from "../components/home-motion";
 import { pageMetadata, projectPath, sitePath } from "../lib/site";
 
-export const metadata = pageMetadata("Acervo acadêmico do SENAI", "Cinco projetos da NexusTech, da maquete de semáforo ao Nexly, TCC de Desenvolvimento de Sistemas no SENAI.", "/");
+export const metadata = pageMetadata("Portfólio de projetos", "Projetos e equipe da NexusTech. Conheça os trabalhos desenvolvidos no SENAI, da primeira maquete com Arduino ao Nexly.", "/");
 
 export default function Home() {
-  const featured = projects[0];
-  return <>
-    <section className="wrap home-hero" aria-labelledby="home-title">
-      <div className="home-lead">
-        <p className="eyebrow"><span /> Acervo acadêmico</p>
-        <h1 id="home-title">Projetos que construímos em equipe no SENAI</h1>
-        <p className="lead">Da primeira maquete ao TCC, cinco trabalhos do Técnico em Desenvolvimento de Sistemas.</p>
-        <div className="actions">
-          <a className="button primary" href={sitePath(projectPath(featured.slug))}>Ver o Nexly <span aria-hidden="true">↗</span></a>
-          <a className="button" href={sitePath("/projetos/")}>Explorar os projetos</a>
-        </div>
+  const [featured, ...others] = projects;
+
+  return <div className="nexus-home" id="inicio">
+    <Opening />
+    <ScrollEffects />
+    <section className="brand-stage" aria-labelledby="home-title">
+      <div className="stage-art" aria-hidden="true">
+        <span className="stage-aura" />
+        <span className="stage-orbit stage-orbit-wide" />
+        <span className="stage-orbit stage-orbit-mid" />
+        <span className="stage-orbit stage-orbit-tight" />
+        <span className="stage-horizon" />
       </div>
-      <ProjectRail projects={projects} />
+      <div className="brand-stage-copy wrap">
+        <div className="stage-mark"><Image unoptimized src={sitePath("/media/nexus-mark.webp")} width={107} height={117} alt="" loading="eager" /></div>
+        <h1 id="home-title">NexusTech</h1>
+        <p>Uma equipe do SENAI. Cinco projetos, da bancada ao TCC.</p>
+        <a className="stage-cta" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+      </div>
+      <a className="stage-scroll" href="#projetos" aria-label="Rolar até Projetos"><span aria-hidden="true" /></a>
     </section>
 
-    <section className="feature-band" data-theme={featured.slug} style={themeStyle(featured.theme)} aria-labelledby="featured">
-      <div className="wrap feature-grid">
-        <div>
-          <p className="eyebrow">TCC do SENAI · {featured.date?.label ?? "2026"}</p>
-          <h2 id="featured">Da agenda à baixa de estoque</h2>
-          <p>O Nexly reúne agenda, atendimento e estoque no mesmo fluxo. Ao concluir o atendimento, a equipe pode registrar o consumo de insumos e conferir a movimentação.</p>
-          <a className="text-link" href={sitePath(projectPath(featured.slug))}>Ler o estudo de caso <span aria-hidden="true">↗</span></a>
+    <section className="work-section wrap" id="projetos" aria-labelledby="work-title">
+      <header className="showcase-heading" data-enter>
+        <h2 id="work-title">Projetos</h2>
+        <p>Construímos em equipe para entender como a tecnologia pode resolver problemas. Cada projeto levou essa ideia para um contexto diferente.</p>
+      </header>
+      <article className="lead-project" data-enter>
+        <div className="lead-project-copy">
+          <p className="work-kicker">TCC do SENAI · {featured.date?.label}</p>
+          <h3>{featured.title}</h3>
+          <p>Da agenda à baixa de estoque. Um sistema que conecta atendimento, insumos e vendas na rotina de pequenos negócios.</p>
+          <div className="lead-project-links">
+            <a className="stage-cta" href={sitePath(projectPath(featured.slug))}>Conhecer o Nexly <span aria-hidden="true">↗</span></a>
+            <a className="work-link" href={featured.repo}>Código no GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <figure className="editorial-image">
-          <ProjectImage media={featured.secondary ?? featured.hero} />
-          <figcaption>{(featured.secondary ?? featured.hero).caption}</figcaption>
+        <div className="lead-project-art">
+          <div className="project-window">
+            <div className="window-bar" aria-hidden="true"><i /><i /><i /><span>Painel geral</span></div>
+            <ProjectImage media={featured.hero} />
+          </div>
+          {featured.secondary && <div className="lead-project-inset"><ProjectImage media={featured.secondary} /></div>}
+        </div>
+      </article>
+
+      <ul className="work-grid">
+        {others.map(project => <li key={project.slug} className="work-item" data-enter data-project={project.slug}>
+          <a className="work-card" href={sitePath(projectPath(project.slug))}>
+            <div className="work-card-art"><ProjectImage media={project.hero} decorative /></div>
+            <div className="work-card-copy">
+              <p className="work-kicker">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <span className="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>)}
+      </ul>
+    </section>
+
+    <MemberShowcase />
+
+    <section className="about-home" id="sobre" aria-labelledby="about-home-title">
+      <div className="wrap about-home-grid">
+        <div data-enter>
+          <h2 id="about-home-title">Sobre a NexusTech</h2>
+          <p>A NexusTech nasceu no curso Técnico em Desenvolvimento de Sistemas do SENAI. Criamos uma empresa fictícia para trabalhar em equipe e transformar problemas em projetos.</p>
+          <p>Começamos testando sensores e sinais numa maquete. Depois vieram a carteira simulada, a identidade compartilhada, o controle de acesso e o Nexly, nosso TCC.</p>
+          <a className="work-link" href={sitePath("/sobre/")}>Conhecer a história <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure className="about-art" data-enter>
+          <Image unoptimized src={sitePath("/media/nexus-mark.webp")} alt="" width={107} height={117} loading="lazy" />
+          <figcaption>Monograma da NexusTech</figcaption>
         </figure>
       </div>
     </section>
-
-    <section id="cronologia" className="wrap section-block" aria-labelledby="timeline-title">
-      <div className="section-intro"><p className="eyebrow">Do mais recente ao primeiro</p><h2 id="timeline-title">Linha do tempo</h2></div>
-      <ol className="timeline">
-        {projects.map((project, index) => <li key={project.slug} data-theme={project.slug} style={themeStyle(project.theme)}>
-          <a href={sitePath(projectPath(project.slug))}>
-            <span className="timeline-index">{String(index + 1).padStart(2, "0")}</span>
-            <div className="timeline-title"><h3>{project.title}</h3><p>{project.category}{project.date ? ` · ${project.date.label}` : ""}</p></div>
-            <div className="timeline-image"><ProjectImage media={project.hero} decorative /></div>
-            <span className="link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>)}
-      </ol>
-    </section>
-
-    <section className="team-band" aria-labelledby="home-team"><div className="wrap team-teaser">
-      <div><h2 id="home-team">Quem fez parte</h2>
-        <p>Cada entrega reuniu pessoas com contribuições diferentes. Os créditos estão ligados aos projetos em que trabalharam.</p>
-        <a className="button" href={sitePath("/equipe/")}>Conhecer a equipe <span aria-hidden="true">↗</span></a>
-      </div>
-      <ul aria-label="Iniciais de participantes" className="initial-list">
-        {people.filter((person) => person.kind === "participante").map((person) =>
-          <li key={person.id} title={person.name} aria-label={person.name}>{person.initials}</li>)}
-      </ul>
-    </div></section>
-  </>;
+  </div>;
 }

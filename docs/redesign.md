@@ -1,0 +1,43 @@
+# Redesign da NexusTech
+
+A Home percorre quatro capítulos. O monograma apresenta a identidade. A galeria mostra os cinco trabalhos. Os retratos levam aos perfis e o capítulo branco encerra com a origem da equipe no SENAI.
+
+O ritmo de seção e a escala das demonstrações usam a [Linear](https://linear.app/) como referência. O contraste preto e branco, o monograma prateado e as linhas de arame vêm da apresentação do Nexly fornecida na conversa.
+
+## Melhorias adicionadas
+
+1. Cabeçalho flutuante com fundo translúcido.
+2. Acesso ao GitHub no cabeçalho.
+3. Navegação da Home por âncoras para as três seções principais.
+4. Destaque automático da seção ativa.
+5. Barra de progresso de rolagem no cabeçalho.
+6. Menu móvel que fecha ao navegar e devolve o foco ao fechar com Escape.
+7. Transição de rolagem para âncoras.
+8. Entrada preta com revelação progressiva do monograma.
+9. Abertura exibida uma vez por aba quando o armazenamento está disponível.
+10. Teclado e preferência de movimento reduzido pulam a proteção visual da abertura.
+11. Composição geométrica de órbitas e piso em perspectiva.
+12. Movimento do fundo associado à rolagem nos navegadores compatíveis.
+13. Animação de entrada nas seções à medida que aparecem.
+14. Destaque do Nexly com uma composição sobreposta de painel e agenda.
+15. Acesso ao case e ao código do Nexly dentro do destaque.
+16. Molduras e enquadramentos específicos para as mídias dos outros quatro trabalhos.
+17. Ampliação e revelação de cor nas capturas por mouse ou teclado.
+18. Retratos monocromáticos com cor original em foco ou hover.
+19. Perfis de membros com acesso direto e metadados próprios.
+20. Vínculos entre os perfis e as páginas dos projetos.
+21. Cadastro central dos links GitHub e LinkedIn, com apenas os destinos confirmados.
+22. Capítulo branco de encerramento com texto em contraste e monograma prateado.
+23. Galeria que passa de duas colunas para uma no celular.
+24. Sitemap estático atualizado com os sete perfis.
+
+## Conteúdo em revisão
+
+Cinco retratos identificados no material legado foram usados na prévia. Felipe e Mariana aparecem com iniciais. Os links profissionais de Breno estão no perfil dele. Os demais podem ser preenchidos na coleção memberLinks quando chegarem os endereços. Professores, papéis e contribuições individuais ficam fora da interface pública.
+
+## Verificação da revisão
+
+- `npm run lint`, `npm run typecheck` e `npm run build` passaram.
+- Os 15 testes Chromium passaram na exportação com /NexusTech/. A suíte cobriu as 16 rotas, âncoras da Home, teclado, galeria, perfis, abertura, movimento reduzido e navegação sem JavaScript. O axe reportou zero violações nas regras A/AA executadas.
+- A inspeção usou desktop de 1440 px e celular de 390 px. A suíte também verificou transbordamento a 768 px.
+- [Home completa](capturas/home-completa.jpg) · [Home no celular](capturas/home-celular.jpg) · [Projetos](capturas/projetos.jpg) · [Equipe](capturas/equipe.jpg) · [Sobre](capturas/sobre.jpg)

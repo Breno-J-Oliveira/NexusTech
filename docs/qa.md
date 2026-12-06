@@ -1,4 +1,4 @@
-# Evidência de QA
+# Evidência de QA da primeira versão
 
 Validação local em 6 de dezembro de 2026, em Windows, com Node.js 24.18.0, npm 11.16.0 e Chromium 159 do Playwright. O navegador acessou o HTML exportado pelo servidor estático, tanto na raiz quanto com o prefixo /NexusTech/.
 

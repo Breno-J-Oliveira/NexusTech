@@ -1,14 +1,15 @@
-import { people, projects } from "../../content";
-import { TeamDirectory } from "../../components/team-directory";
+import { MemberList } from "../../components/member-showcase";
+import styles from "../../components/member-showcase.module.css";
 import { pageMetadata } from "../../lib/site";
 
-export const metadata = pageMetadata("Equipe", "Conheça os participantes, as contribuições por projeto e a orientação acadêmica documentada da NexusTech.", "/equipe/");
+export const metadata = pageMetadata("Equipe", "Conheça quem participou dos projetos acadêmicos reunidos pela NexusTech.", "/equipe/");
 
 export default function TeamPage() {
-  return <div className="wrap section-block page-content">
-    <header className="section-intro page-intro"><p className="eyebrow">Pessoas e contribuições</p><h1>Equipe</h1>
-      <p className="lead">Os créditos registram o que as fontes identificam em cada trabalho. Alguns materiais listam a equipe sem detalhar as funções individuais.</p>
+  return <div className={`wrap ${styles.directory}`}>
+    <header className={styles.intro}>
+      <h1>Equipe NexusTech</h1>
+      <p>Conheça os participantes e os projetos acadêmicos que fizeram parte dessa trajetória.</p>
     </header>
-    <TeamDirectory people={people} projects={projects.map(({ slug, title, credits }) => ({ slug, title, credits }))} />
+    <MemberList heading="h2" />
   </div>;
 }

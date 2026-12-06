@@ -6,6 +6,6 @@
 
 Inclua a URL pública da Home depois da publicação e escolha as imagens abaixo.
 
-- Home com o Nexly no trilho. [Captura da Home](capturas/home.jpg)
+- Home com o monograma da NexusTech. [Captura da Home](capturas/home.jpg)
 - Case do Nexly com o painel e a agenda. [Captura do case](capturas/nexly.jpg)
-- Equipe com os créditos por projeto. [Captura da Equipe](capturas/equipe.jpg)
+- Equipe com retratos e acesso aos perfis. [Captura da Equipe](capturas/equipe.jpg)

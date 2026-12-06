@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { people, projects } from "../../../content";
+import { projects } from "../../../content";
 import type { Media } from "../../../content/types";
 import { pageMetadata, projectPath, sitePath } from "../../../lib/site";
-import { themeStyle } from "../../../lib/theme";
+import { members, memberPath } from "../../../content/members";
 import { CaseGallery } from "../../../components/case/CaseGallery";
 import { CaseChapters, SignalDemo } from "../../../components/case/CaseChapters";
 import styles from "../../../components/case/case.module.css";
@@ -54,7 +54,7 @@ export default async function CasePage({ params }: CasePageProps) {
   const mediaWithPaths = (media: Media) => ({ ...media, src: sitePath(media.src) });
 
   return (
-    <article className={styles.case} data-theme={project.slug} style={themeStyle(project.theme)}>
+    <article className={styles.case} data-theme={project.slug}>
       <div className="wrap">
         <nav aria-label="Caminho da página" className={styles.breadcrumb}>
           <ol>
@@ -128,36 +128,28 @@ export default async function CasePage({ params }: CasePageProps) {
           </section>
         )}
 
-        <section className={styles.section} aria-labelledby="creditos">
-          <h2 id="creditos">Créditos</h2>
-          <ul className={styles.credits}>
-            {project.credits.map(credit => {
-              const person = people.find(item => item.id === credit.personId);
-              if (!person) return null;
-              return (
-                <li key={credit.personId}>
-                  <a href={sitePath(`/equipe/#${person.id}`)}>{person.name}</a>
-                  <span>{credit.role}</span>
-                  <p>{credit.contribution}</p>
-                </li>
-              );
-            })}
+        <section className={styles.section} aria-labelledby="equipe-projeto">
+          <h2 id="equipe-projeto">Equipe do projeto</h2>
+          <ul className={styles.memberLinks}>
+            {members.filter((member) => member.projects.includes(project)).map((member) => (
+              <li key={member.id}><a href={sitePath(memberPath(member.id))}>{member.name}</a></li>
+            ))}
           </ul>
           <div className={styles.actions}>
             <a className="button" href={project.repo}>Ver código no GitHub <span aria-hidden="true">↗</span></a>
-            <a href={sitePath("/equipe/")}>Conhecer a equipe</a>
+            <a href={sitePath("/#projetos")}>Ver todos os projetos</a>
           </div>
         </section>
 
         <nav className={styles.adjacent} aria-label="Navegar entre projetos">
           {newer && (
-            <a href={sitePath(projectPath(newer.slug))} style={{ "--next-accent": newer.theme.accent } as CSSProperties}>
+            <a href={sitePath(projectPath(newer.slug))} style={{ "--next-accent": "#dedede" } as CSSProperties}>
               <span>← Projeto mais novo</span>
               <strong>{newer.title}</strong>
             </a>
           )}
           {older && (
-            <a href={sitePath(projectPath(older.slug))} style={{ "--next-accent": older.theme.accent } as CSSProperties}>
+            <a href={sitePath(projectPath(older.slug))} style={{ "--next-accent": "#dedede" } as CSSProperties}>
               <span>Projeto mais antigo →</span>
               <strong>{older.title}</strong>
             </a>

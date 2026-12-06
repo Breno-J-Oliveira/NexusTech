@@ -1,6 +1,6 @@
 # NexusTech
 
-Acervo acadêmico dos trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI. A cronologia começa pelo Nexly, TCC de 2026, e termina na primeira maquete com Arduino.
+Acervo acadêmico dos trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI. A Home reúne projetos, membros e a história da iniciativa. O Nexly, TCC de 2026, abre a galeria.
 
 ## Executar localmente
 
@@ -36,9 +36,9 @@ O preview abre em http://127.0.0.1:4173/NexusTech/. Para voltar à raiz local, r
 
 ## Arquitetura editorial
 
-Next.js com App Router exporta as rotas estáticas. React rende o conteúdo no build, TypeScript em modo estrito valida os registros e os componentes cliente atendem ao menu, trilho, filtros e demonstrações. Os textos e as relações do acervo usam TypeScript. O formato acomoda cinco cases com estrutura comum e permite capítulos específicos sem uma cadeia de ferramentas para MDX. O tema usa custom properties e fontes locais Geist e Space Grotesk, distribuídas pelo Fontsource sob OFL.
+Next.js com App Router exporta as rotas estáticas. React rende o conteúdo no build, TypeScript em modo estrito valida os registros e os componentes cliente atendem ao menu, abertura, animações de entrada e demonstrações. Os textos e as relações do acervo usam TypeScript. O formato acomoda cinco cases com estrutura comum e permite capítulos específicos sem uma cadeia de ferramentas para MDX. O tema usa custom properties e fontes locais Geist e Space Grotesk, distribuídas pelo Fontsource sob OFL.
 
-Para incluir um case, adicione um item em src/content/index.ts com slug único, posição na coleção, textos, mídias, tema, código e créditos. Gere versões WebP com dimensões reais em public/media/ e registre o caminho e a origem nas fontes. A Home, o arquivo, o sitemap, a navegação adjacente e o filtro de equipe leem essa mesma coleção. Para cada participação, use o ID já registrado na coleção de pessoas e informe papel e contribuição específicos. Preserve o histórico de atribuição em docs/fontes-e-creditos.md.
+Para incluir um case, adicione um item em src/content/index.ts com slug único, posição na coleção, textos, mídias, tema, código e créditos. Gere versões WebP com dimensões reais em public/media/ e registre o caminho e a origem nas fontes. A Home, o arquivo, o sitemap, a navegação adjacente e os perfis de membros leem essa mesma coleção. Para cada participação, use o ID já registrado na coleção de pessoas e informe papel e contribuição específicos. Preserve o histórico de atribuição em docs/fontes-e-creditos.md. Os perfis públicos apresentam as pessoas e os projetos relacionados. Cadastre GitHub e LinkedIn confirmados na coleção memberLinks de src/content/members.ts.
 
 ## Preparação para publicar
 
@@ -47,5 +47,5 @@ O workflow de CI testa as exportações raiz e GitHub Pages. A publicação usa 
 Após publicar, confira uma URL direta, o 404, uma URL antiga e o cartão social no domínio público. Se houver uma regressão, execute o workflow manual na última referência conhecida como boa.
 
 - [Fontes, créditos e permissões](docs/fontes-e-creditos.md)
-- [Evidência de QA](docs/qa.md)
+- [Redesign e evidência](docs/redesign.md)
 - [Material para LinkedIn](docs/linkedin.md)

@@ -36,7 +36,7 @@ Os arquivos do acervo legado vêm de NexusTech.zip, em NexusTech/public/assets/i
 
 - O material público do Bank usa Mariana Felipe Nascimento, o KEEPER usa Mariana Felipe e a capa do DOCX final do Nexly usa Mariana Nascimento. A interface adota Mariana Felipe. Confirme a forma de exibição na documentação final.
 - Nicolas Tukaze aparece com sobrenomes finais divergentes entre Bank e Nexly. A interface usa a forma comum aos registros. Felipe Bertaco aparece também como Felipe Bertaco Cruz. As funções de cada pessoa seguem a fonte do projeto.
-- Os retratos legados de Breno, Gustavo, Jean, Nicolas e Vinícius exigem confirmação de autoria, correspondência e permissão. O diretório usa iniciais. A publicação das mídias do acervo também depende da confirmação dos direitos de reutilização pelo responsável.
+- A revisão local usa cinco retratos legados identificados por nome no HTML do ZIP. O diretório mostra iniciais para Felipe e Mariana. Autoria e autorização de publicação das mídias do acervo dependem da confirmação pelo responsável.
 - O vídeo do Arduino fica fora até haver autorização. Um dos links Tinkercad redirecionou para login e os demais retornaram páginas sem confirmação de acesso anônimo ao circuito. O case aponta para a documentação.
 - O link dos slides do Nexly retornou uma URL de edição do Canva. Use uma visualização pública autorizada quando disponível. O PDF final publicado tem destino próprio na interface.
 
@@ -46,3 +46,5 @@ Os arquivos do acervo legado vêm de NexusTech.zip, em NexusTech/public/assets/i
 A hierarquia de captura e relato técnico foi estudada no [changelog da Linear](https://linear.app/changelog/2026-03-12-ui-refresh). A passagem de problema para solução foi estudada no [case Gamma, da Stripe](https://stripe.com/customers/gamma). O trilho, a cronologia, a composição dos cases e os textos deste site foram produzidos para o acervo.
 
 A capa social geral e as cinco capas de cases têm 1200 × 630 px. As composições usam monograma e derivados já listados neste inventário. O favicon é um derivado do monograma.
+
+O arquivo NEXLY — FiNAL.pptx, fornecido por Breno em 6 de dezembro de 2026, orientou o contraste entre capítulos pretos e brancos, o logotipo prateado e as formas de arame. O arquivo ficou como referência visual local.

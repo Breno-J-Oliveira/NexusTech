@@ -26,7 +26,7 @@ export default function AboutPage() {
         </section>;
       })}
     </div>
-    <div className="actions about-actions"><a className="button primary" href={sitePath("/#cronologia")}>Ver a linha do tempo</a>
+    <div className="actions about-actions"><a className="button primary" href={sitePath("/#projetos")}>Explorar os projetos</a>
       <a className="button" href={sitePath("/equipe/")}>Conhecer a equipe</a>
     </div>
   </div>;
