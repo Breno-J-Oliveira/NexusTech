@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import type { Project } from "../content/types";
 import { projectPath, sitePath } from "../lib/site";
 import { themeStyle } from "../lib/theme";
@@ -11,31 +11,55 @@ type ArchiveProject = Pick<Project, "slug" | "order" | "title" | "summary" | "ca
 
 const normalize = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
+const synonyms: Record<string, string[]> = {
+  login: ["autentic"], senha: ["autentic"], hardware: ["arduino"], eletronica: ["arduino"],
+  banco: ["banc", "carteira"], tcc: ["nexly"], portao: ["portaria"],
+};
+
+const filterEvent = "nexustech:filters";
+function subscribe(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(filterEvent, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(filterEvent, callback);
+  };
+}
+const param = (name: string) => new URLSearchParams(window.location.search).get(name) ?? "";
+function setParam(name: string, value: string) {
+  const url = new URL(window.location.href);
+  if (value) url.searchParams.set(name, value);
+  else url.searchParams.delete(name);
+  window.history.replaceState(window.history.state, "", url);
+  window.dispatchEvent(new Event(filterEvent));
+}
+
 export function Archive({ projects }: { projects: readonly ArchiveProject[] }) {
-  const [query, setQuery] = useState("");
-  const [technology, setTechnology] = useState("");
+  const query = useSyncExternalStore(subscribe, () => param("busca"), () => "");
+  const requested = useSyncExternalStore(subscribe, () => param("tecnologia"), () => "");
   const search = useRef<HTMLInputElement>(null);
   const technologies = [...new Set(projects.flatMap((project) => project.stack))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const technology = technologies.includes(requested) ? requested : "";
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
   const visible = projects.filter((project) => {
     const text = normalize([project.title, project.summary, project.category, ...project.stack].join(" "));
-    return (!technology || project.stack.includes(technology)) && terms.every((term) => text.includes(term));
+    return (!technology || project.stack.includes(technology)) && terms.every((term) => [term, ...(synonyms[term] ?? [])].some((word) => text.includes(word)));
   });
   const filtered = terms.length > 0 || technology !== "";
 
   function reset() {
-    setQuery("");
-    setTechnology("");
+    setParam("busca", "");
+    setParam("tecnologia", "");
     search.current?.focus();
   }
 
   return <>
     <form className={styles.controls} role="search" aria-label="Buscar no acervo" onSubmit={(event) => event.preventDefault()}>
       <div><label htmlFor="archive-query">Buscar projetos</label>
-        <input ref={search} id="archive-query" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nome, tema ou tecnologia" />
+        <input ref={search} id="archive-query" type="search" value={query} onChange={(event) => setParam("busca", event.target.value)} placeholder="Nome, tema ou tecnologia" />
       </div>
       <div><label htmlFor="archive-technology">Tecnologia</label>
-        <select id="archive-technology" value={technology} onChange={(event) => setTechnology(event.target.value)}>
+        <select id="archive-technology" value={technology} onChange={(event) => setParam("tecnologia", event.target.value)}>
           <option value="">Todas as tecnologias</option>
           {technologies.map((item) => <option key={item}>{item}</option>)}
         </select>

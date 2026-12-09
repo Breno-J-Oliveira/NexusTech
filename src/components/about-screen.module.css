@@ -62,6 +62,8 @@
 }
 
 .gallery {
+  --about-ink: #181a17;
+  --about-muted: #4b5049;
   min-width: 0;
   min-inline-size: 0;
   border: 0;
@@ -94,11 +96,6 @@
   transition: background .16s;
 }
 
-.item[data-fit="mark"] .image {
-  background: #141614;
-  color: #eeeee9;
-}
-
 .image img {
   inline-size: 100%;
   block-size: auto;
@@ -106,23 +103,10 @@
   object-fit: cover;
 }
 
-.item[data-fit="mark"] img {
-  object-fit: contain;
-  padding: .68rem;
-}
-
 .item:has(input:checked) img {
   aspect-ratio: 16 / 9;
   object-fit: contain;
-}
-
-.item:has(input:checked)[data-fit="cover"] img {
-  object-fit: cover;
-  object-position: 50% 59%;
-}
-
-.item:has(input:checked)[data-fit="mark"] img {
-  padding: clamp(2.4rem, 7vw, 6.2rem);
+  background: #191b1a;
 }
 
 .item:not(:has(input:checked)) .caption,
@@ -132,10 +116,6 @@
 
 .item:not(:has(input:checked)) .image:hover {
   background: #c8cac1;
-}
-
-.item[data-fit="mark"]:not(:has(input:checked)) .image:hover {
-  background: #292c27;
 }
 
 .thumbnailLabel {
@@ -226,6 +206,7 @@
 .copy h2 { font-weight: 710; font-size: clamp(2.7rem, 5.65vw, 6.05rem); }
 .images { gap: .65rem; }
 .image img { aspect-ratio: 2.8 / 1; }
+.item:nth-child(2) .image img { object-position: center 53%; }
 .item:has(input:checked) img { aspect-ratio: auto; block-size: clamp(13.5rem, 43vh, 31rem); }
 .rule { margin-block-start: clamp(1rem, 2.7vh, 2rem); }
 @media (max-width: 760px) { .item:has(input:checked) img { block-size: clamp(11rem, 28vh, 18rem); } }

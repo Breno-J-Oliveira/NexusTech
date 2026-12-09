@@ -91,6 +91,12 @@ export default async function CasePage({ params }: CasePageProps) {
           <a href="#equipe-projeto">Equipe</a>
         </nav>
 
+        <div className="case-progress" aria-hidden="true" />
+        <dl className="case-facts">
+          <div><dt>Área</dt><dd>{project.category}</dd></div>
+          <div><dt>Tecnologias</dt><dd><ul>{project.stack.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
+        </dl>
+
         <section className={styles.section} aria-labelledby="problema">
           <h2 id="problema">O problema</h2>
           <p className={styles.intro}>{project.problem}</p>
@@ -109,6 +115,10 @@ export default async function CasePage({ params }: CasePageProps) {
 
         <section className={styles.section} aria-labelledby="tecnologia">
           <h2 id="tecnologia">Escolhas técnicas</h2>
+          {project.slug === "nexly" && <figure className="arch">
+            <ol className="flow-map" aria-label="Camadas do Nexly"><li>Interface · Next.js</li><li>API · NestJS</li><li>Prisma</li><li>PostgreSQL</li></ol>
+            <figcaption>Diagrama conceitual das camadas. O Redis apoia cache e estados temporários.</figcaption>
+          </figure>}
           <ul className={styles.stack} aria-label="Tecnologias">
             {project.stack.map(name => <li key={name}>{name}</li>)}
           </ul>

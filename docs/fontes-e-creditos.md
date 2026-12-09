@@ -1,6 +1,6 @@
 # Fontes e créditos do acervo
 
-A trajetória, a ordem canônica e a criação da NexusTech por Breno Oliveira vêm do briefing. Os anos exibidos correspondem ao contexto de entrega acadêmica. NexusAuth e Bank 24 Horas permanecem sem data na interface enquanto faltar confirmação. A ordem do acervo é Nexly, KEEPER, NexusAuth, Bank 24 Horas e Arduino.
+A NexusTech surgiu dos trabalhos em equipe no SENAI. A trajetória e a ordem dos projetos seguem o briefing. Os anos exibidos correspondem ao contexto de entrega acadêmica. NexusAuth e Bank 24 Horas permanecem sem data na interface enquanto faltar confirmação. A ordem do acervo é Nexly, KEEPER, NexusAuth, Bank 24 Horas e Arduino.
 
 ## Projetos
 
@@ -12,7 +12,11 @@ A trajetória, a ordem canônica e a criação da NexusTech por Breno Oliveira v
 | Bank 24 Horas | [README público](https://github.com/Breno-J-Oliveira/Bank24Horas), [rotina de operações](https://github.com/Breno-J-Oliveira/Bank24Horas/blob/main/PHP/operacoes.php), README do checkout local | Carteira, operações simuladas, exportação e transação de saldo e histórico. O site adota os créditos do README público, que nomeia cinco pessoas e lista Breno como Product Owner. A versão local o descreve como desenvolvedor full stack e deixa participantes genéricos. A conciliação dos papéis depende do autor. |
 | Arduino | [README e arquivos do projeto](https://github.com/Breno-J-Oliveira/_projetos-arduino), relatório do grupo em Grupo6(breno) documentaçaõ .docx | Ano de 2025, quatro fases de prototipagem, coautoria e orientação. O relatório nomeia o grupo e os orientadores, com atribuição coletiva do projeto. |
 
-O [GitHub de Breno](https://github.com/Breno-J-Oliveira) e o [LinkedIn profissional](https://www.linkedin.com/in/breno-j-oliveira-672619352/) correspondem aos destinos expostos no perfil público do GitHub.
+## Perfis da equipe
+
+Em 8 de dezembro de 2026, foram consultados no navegador os seis perfis de LinkedIn indicados pela equipe e, para as biografias, os cinco perfis públicos do GitHub. Os links usados constam nas páginas individuais. Gustavo não informa cargo no título do LinkedIn. Seus interesses técnicos vêm do GitHub. Para Nicolas, usamos os créditos acadêmicos e o papel de Scrum Master identificado na apresentação do Nexly.
+
+Seis retratos vêm das fotografias incorporadas nos slides 3 e 4 de NEXLY — FiNAL (1).pptx. A fotografia de Jean foi enviada separadamente pelo responsável pelo acervo. Os sete derivados em public/media/portraits preservam fundo e cor. As quatro imagens de public/media/sobre foram fornecidas para a galeria.
 
 ## Inventário de mídia
 
@@ -34,9 +38,7 @@ Os arquivos do acervo legado vêm de NexusTech.zip, em NexusTech/public/assets/i
 
 ## Confirmações editoriais
 
-- O material público do Bank usa Mariana Felipe Nascimento, o KEEPER usa Mariana Felipe e a capa do DOCX final do Nexly usa Mariana Nascimento. A interface adota Mariana Felipe. Confirme a forma de exibição na documentação final.
 - Nicolas Tukaze aparece com sobrenomes finais divergentes entre Bank e Nexly. A interface usa a forma comum aos registros. Felipe Bertaco aparece também como Felipe Bertaco Cruz. As funções de cada pessoa seguem a fonte do projeto.
-- A revisão local usa cinco retratos legados identificados por nome no HTML do ZIP. O diretório mostra iniciais para Felipe e Mariana. Autoria e autorização de publicação das mídias do acervo dependem da confirmação pelo responsável.
 - O vídeo do Arduino fica fora até haver autorização. Um dos links Tinkercad redirecionou para login e os demais retornaram páginas sem confirmação de acesso anônimo ao circuito. O case aponta para a documentação.
 - O link dos slides do Nexly retornou uma URL de edição do Canva. Use uma visualização pública autorizada quando disponível. O PDF final publicado tem destino próprio na interface.
 

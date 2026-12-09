@@ -38,7 +38,7 @@ export function TeamScreen() {
       <div className={styles.content}>
         <header className={styles.intro}>
           <h2 id="team-screen-heading">Equipe NexusTech</h2>
-          <p>As pessoas por trás dos projetos.</p>
+          <p>Sete colegas do SENAI. Conheça quem desenhou as interfaces, escreveu o código e organizou os trabalhos da NexusTech.</p>
         </header>
         <div className={styles.controls}>
           <button type="button" aria-label="Pessoa anterior" onClick={() => move(-1)}>←</button>
@@ -62,7 +62,7 @@ export function TeamScreen() {
           <MemberPortrait member={member} decorative />
         </div>
         <div className={styles.featureCaption}>
-          <div className={styles.featureIdentity} aria-live={rotating ? "off" : "polite"} aria-atomic="true"><h3>{member.name}</h3><p>{member.currentBio ?? member.description}</p></div>
+          <div className={styles.featureIdentity} aria-live={rotating ? "off" : "polite"} aria-atomic="true"><h3>{member.name}</h3><p>{member.headline}</p></div>
           <button ref={dialogTrigger} type="button" className={styles.bioTrigger}
             aria-haspopup="dialog" onClick={() => { setRotating(false); dialog.current?.showModal(); }}>Ver perfil</button>
         </div>
@@ -79,8 +79,8 @@ export function TeamScreen() {
       <div className={styles.bioSummary}>
         <MemberPortrait member={member} decorative />
         <div>
-          <p className={styles.bioLabel}>{member.currentBio ? "Atuação atual" : "NexusTech no SENAI"}</p>
-          <p id="team-bio-description">{member.currentBio ?? member.description}</p>
+          <p id="team-bio-description">{member.bio}</p>
+          <p>{member.teamStory}</p>
         </div>
       </div>
       <div className={styles.dialogLinks}>

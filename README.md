@@ -1,10 +1,82 @@
-# NexusTech
+# NexusTech — Portfólio acadêmico
 
-Acervo acadêmico dos trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI. A Home reúne projetos, membros e a história da iniciativa. O Nexly, TCC de 2026, abre a galeria.
+<p align="center">
+  <img src="public/media/social.jpg" alt="NexusTech, da bancada à apresentação do Nexly no SENAI" width="780">
+</p>
 
-## Executar localmente
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-111111?style=for-the-badge&logo=nextdotjs" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/GitHub%20Pages-181717?style=for-the-badge&logo=github" alt="GitHub Pages">
+  <br>
+  <a href="https://breno-j-oliveira.github.io/NexusTech/">Acessar o portfólio</a> ·
+  <a href="https://breno-j-oliveira.github.io/NexusTech/projetos/">Ver os projetos</a> ·
+  <a href="https://breno-j-oliveira.github.io/NexusTech/equipe/">Conhecer a equipe</a>
+</p>
 
-Use Node.js 22 ou 24, npm e Git. A CI usa Node.js 24 e instala o que está fixado em package-lock.json.
+---
+
+## O que é a NexusTech?
+
+A **NexusTech** surgiu das amizades construídas durante dois anos no curso Técnico em Desenvolvimento de Sistemas do SENAI. A equipe criou uma empresa fictícia como contexto para os trabalhos do curso. Os projetos foram da bancada com Arduino a um sistema que conecta agenda, atendimento, vendas e estoque.
+
+**Breno J. Oliveira desenvolveu este portfólio** para reunir os projetos, explicar as decisões técnicas e dar visibilidade às pessoas que participaram de cada entrega.
+
+## O que o portfólio entrega?
+
+- **Cinco estudos de caso** com contexto, fluxo de uso, imagens, decisões técnicas e código-fonte.
+- **Acervo pesquisável** por projeto ou tecnologia, com filtros que ficam no endereço da página.
+- **Sete perfis da equipe** com retratos, biografias, projetos relacionados e redes confirmadas.
+- **Galeria do SENAI** com registros da turma, da escola e da apresentação do Nexly.
+- **Abertura animada** com controles para pular ou rever e respeito à preferência por movimento reduzido.
+
+## Projetos
+
+| Projeto | O que a equipe desenvolveu | Código |
+| --- | --- | --- |
+| [Nexly](https://breno-j-oliveira.github.io/NexusTech/projetos/nexly/) | TCC de 2026. Sistema de gestão para pequenos negócios que conecta agenda, atendimentos, vendas e a baixa de insumos. | [GitHub](https://github.com/Breno-J-Oliveira/Nexly) |
+| [KEEPER](https://breno-j-oliveira.github.io/NexusTech/projetos/keeper/) | Protótipo de controle de acesso com telas de portaria e administração. | [GitHub](https://github.com/Breno-J-Oliveira/KEEPER) |
+| [NexusAuth](https://breno-j-oliveira.github.io/NexusTech/projetos/nexusauth/) | Projeto individual de Breno. Serviço de autenticação para usar a mesma conta em diferentes aplicações. | [GitHub](https://github.com/Breno-J-Oliveira/NexusAuth) |
+| [Bank 24 Horas](https://breno-j-oliveira.github.io/NexusTech/projetos/bank24horas/) | Simulador bancário com carteira, operações e extrato. | [GitHub](https://github.com/Breno-J-Oliveira/Bank24Horas) |
+| [Semáforo Inteligente](https://breno-j-oliveira.github.io/NexusTech/projetos/arduino/) | Maquete de cruzamento com Arduino, sensor de veículos e botão de travessia. | [GitHub](https://github.com/Breno-J-Oliveira/_projetos-arduino) |
+
+## Equipe e créditos
+
+| Integrante | Participação nos projetos | Redes |
+| --- | --- | --- |
+| [Breno J. Oliveira](https://breno-j-oliveira.github.io/NexusTech/equipe/breno/) | Portfólio NexusTech, desenvolvimento e prototipação no Nexly, desenvolvimento no KEEPER, autoria do NexusAuth, Product Owner no Bank 24 Horas e coautoria no Semáforo. | [LinkedIn](https://www.linkedin.com/in/brenojoliveira/) · [GitHub](https://github.com/Breno-J-Oliveira) |
+| [Felipe Bertaco](https://breno-j-oliveira.github.io/NexusTech/equipe/felipe/) | Desenvolvimento no Nexly e prototipação das telas e da identidade visual do KEEPER. | [LinkedIn](https://www.linkedin.com/in/felipe-bertaco-a2643b352/) · [GitHub](https://github.com/Bertaaco) |
+| [Gustavo Barreto](https://breno-j-oliveira.github.io/NexusTech/equipe/gustavo/) | Desenvolvimento e prototipação no Nexly, interfaces no KEEPER, desenvolvimento no Bank 24 Horas e coautoria no Semáforo. | [LinkedIn](https://www.linkedin.com/in/gustavo-barreto-913b40403/) · [GitHub](https://github.com/gustavohbarreto6-bit) |
+| [Jean Ediler Silva](https://breno-j-oliveira.github.io/NexusTech/equipe/jean/) | Coautoria no Semáforo Inteligente com Arduino. | [LinkedIn](https://www.linkedin.com/in/jean-ediler-silva-5843a1244/) |
+| [Mariana Nascimento](https://breno-j-oliveira.github.io/NexusTech/equipe/mariana/) | Desenvolvimento no Nexly e no Bank 24 Horas e Scrum Master no KEEPER. | [LinkedIn](https://www.linkedin.com/in/mariana-nascimento-954440352/) · [GitHub](https://github.com/Marinsc13) |
+| [Nicolas Tukaze](https://breno-j-oliveira.github.io/NexusTech/equipe/nicolas/) | Scrum Master no Nexly, apresentações e padronização visual no KEEPER, desenvolvimento no Bank 24 Horas e coautoria no Semáforo. | [Perfil no portfólio](https://breno-j-oliveira.github.io/NexusTech/equipe/nicolas/) |
+| [Vinícius Vila](https://breno-j-oliveira.github.io/NexusTech/equipe/vinicius/) | Product Owner no Nexly e no KEEPER, Scrum Master no Bank 24 Horas e coautoria no Semáforo. | [LinkedIn](https://www.linkedin.com/in/vinicius-vila-nova/) · [GitHub](https://github.com/ViniVila) |
+
+Consulte as [fontes e os créditos](docs/fontes-e-creditos.md) para ver a origem das atribuições e das imagens.
+
+## Arquitetura
+
+```text
+src/content/       Projetos, equipe, créditos e galeria
+src/app/           Home, estudos de caso, perfis e páginas institucionais
+src/components/    Navegação, abertura, acervo e componentes dos cases
+public/media/      Retratos, fotos, capturas e capas sociais
+tests/            Fluxos de navegação e acessibilidade
+out/              Exportação estática para o GitHub Pages
+```
+
+| Camada | Tecnologia |
+| --- | --- |
+| Interface | Next.js App Router, React e TypeScript |
+| Estilos e movimento | CSS, Manrope local, Motion e Canvas |
+| Verificação | ESLint, TypeScript, Playwright e axe |
+| Publicação | GitHub Actions e GitHub Pages |
+
+O Next.js gera as páginas com base nos dados do acervo. Os componentes interativos cuidam da abertura, dos filtros e da navegação entre projetos. O resultado é um site estático que o GitHub Pages serve sob o caminho `/NexusTech/`.
+
+## Rodar localmente
+
+Use Node.js 22 ou superior. A CI usa Node.js 24.
 
 ```sh
 npm ci
@@ -13,7 +85,7 @@ npm run dev
 
 Abra [localhost:3000](http://localhost:3000/).
 
-## Verificar a exportação
+## Verificação e publicação
 
 ```sh
 npm run lint
@@ -23,35 +95,10 @@ npx playwright install chromium
 npm run test:smoke
 ```
 
-A compilação grava HTML, CSS, JavaScript e mídia em out/. Rode npm run preview para navegar no mesmo resultado no endereço local impresso pelo servidor. Para testar o prefixo do GitHub Pages, use uma variável no mesmo terminal para compilar e testar. Exemplo em PowerShell.
+Para conferir a exportação com o prefixo de produção, defina `NEXT_PUBLIC_SITE_URL` como `https://breno-j-oliveira.github.io/NexusTech` no ambiente, recompile e execute `npm run preview`. Abra [localhost:4173/NexusTech/](http://127.0.0.1:4173/NexusTech/).
 
-```powershell
-$env:NEXT_PUBLIC_SITE_URL = 'https://breno-j-oliveira.github.io/NexusTech'
-npm run build
-npm run test:smoke
-npm run preview
-```
+O workflow [Verificação](.github/workflows/ci.yml) testa a exportação na raiz e com o prefixo do GitHub Pages. O workflow [Publicar no GitHub Pages](.github/workflows/pages.yml) é acionado manualmente e publica a saída de `out/`.
 
-O preview abre em http://127.0.0.1:4173/NexusTech/. Para voltar à raiz local, remova a variável e recompile. Em Bash, use export NEXT_PUBLIC_SITE_URL com o mesmo valor. Defina a variável no ambiente do processo, conforme .env.example.
-
-## Arquitetura editorial
-
-Next.js com App Router exporta as rotas estáticas. React rende o conteúdo no build, TypeScript em modo estrito valida os registros e os componentes cliente atendem ao menu, abertura, animações de entrada e demonstrações. Os textos e as relações do acervo usam TypeScript. O formato acomoda cinco cases com estrutura comum e permite capítulos específicos sem uma cadeia de ferramentas para MDX. O tema usa custom properties e Manrope local, distribuída pelo Fontsource sob OFL.
-
-Para incluir um case, adicione um item em src/content/index.ts com slug único, posição na coleção, textos, mídias, tema, código e créditos. Gere versões WebP com dimensões reais em public/media/ e registre o caminho e a origem nas fontes. A Home, o arquivo, o sitemap, a navegação adjacente e os perfis de membros leem essa mesma coleção. Para cada participação, use o ID já registrado na coleção de pessoas e informe papel e contribuição específicos. Preserve o histórico de atribuição em docs/fontes-e-creditos.md. Os perfis públicos apresentam as pessoas e os projetos relacionados. A descrição profissional do carrossel fica na coleção currentBios do mesmo arquivo. O manifesto src/content/about-gallery.ts concentra as quatro imagens, legendas e respectivos créditos da seção Sobre. Cadastre GitHub e LinkedIn confirmados na coleção memberLinks de src/content/members.ts.
-
-## Navegação do acervo
-
-A página Projetos permite buscar por nome, tema ou tecnologia. Na Home, os botões do painel respondem às setas, Home e End. O endereço preserva a seleção, por exemplo /?projeto=keeper#projetos. Cada estudo tem um índice de trechos e um botão para copiar o endereço atual.
-
-A biografia em currentBios é usada no carrossel e no perfil individual. Enquanto esse campo estiver vazio, as duas páginas mostram a apresentação acadêmica.
-
-## Preparação para publicar
-
-O workflow de CI testa as exportações raiz e GitHub Pages. A publicação usa um workflow separado, acionado manualmente. Depois da autorização de publicação e da revisão de mídia, configure GitHub Pages para usar GitHub Actions e execute o workflow de publicação na referência aprovada. Para outro domínio, altere NEXT_PUBLIC_SITE_URL no workflow. Esse valor controla o prefixo, canonicals, sitemap, URLs sociais e páginas de compatibilidade. Em outros hosts, sirva out/ e configure 404.html como página de erro com status 404.
-
-Após publicar, confira uma URL direta, o 404, uma URL antiga e o cartão social no domínio público. Se houver uma regressão, execute o workflow manual na última referência conhecida como boa.
-
-- [Fontes, créditos e permissões](docs/fontes-e-creditos.md)
-- [Redesign e evidência](docs/redesign.md)
-- [Material para LinkedIn](docs/linkedin.md)
+- [Fontes e créditos](docs/fontes-e-creditos.md)
+- [Evolução do design](docs/redesign.md)
+- [Rascunho para o LinkedIn](docs/linkedin.md)

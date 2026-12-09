@@ -8,7 +8,7 @@ export default function TeamPage() {
   return <div className={`wrap ${styles.directory}`}>
     <header className={styles.intro}>
       <h1>Equipe NexusTech</h1>
-      <p>Conheça os participantes e os projetos acadêmicos que fizeram parte dessa trajetória.</p>
+      <p>Sete integrantes passaram pela NexusTech. Em cada perfil, conheça a trajetória de quem participou e os projetos que essa pessoa ajudou a construir.</p>
     </header>
     <MemberList heading="h2" />
   </div>;

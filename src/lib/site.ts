@@ -7,7 +7,7 @@ const origin = parsedUrl?.origin ?? "http://localhost:3000";
 export const sitePath = (route: string) => `${basePath}${route}`;
 export const absoluteUrl = (route: string) => `${origin}${sitePath(route)}`;
 export const github = "https://github.com/Breno-J-Oliveira";
-export const linkedin = "https://www.linkedin.com/in/breno-j-oliveira-672619352/";
+export const linkedin = "https://www.linkedin.com/in/brenojoliveira/";
 export const projectPath = (slug: string) => `/projetos/${slug}/`;
 
 export function pageMetadata(title: string, description: string, route: string, image = "/media/social.jpg"): Metadata {

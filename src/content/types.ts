@@ -13,7 +13,6 @@ export type Person = {
   name: string;
   initials: string;
   kind: "participante" | "orientador";
-  founder?: boolean;
   link?: string;
 };
 

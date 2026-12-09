@@ -7,15 +7,12 @@ export function MemberPortrait({ member, decorative = false }: {
   member: Member;
   decorative?: boolean;
 }) {
-  const { name, portrait, initials } = member;
+  const { name, portrait } = member;
 
-  return <div className={styles.portrait} data-member={member.id}>
-    {portrait
-      ? <Image unoptimized src={sitePath(`/media/membros/${member.id}.webp`)}
-          width={portrait.width} height={portrait.height}
-          alt={decorative ? "" : `Retrato de ${name}`}
-          style={{ objectPosition: portrait.position }} />
-      : <span className={styles.initials} aria-hidden="true">{initials}</span>}
+  return <div className={styles.portrait}>
+    <Image unoptimized src={sitePath(`/media/portraits/${member.id}.webp`)}
+      width={portrait.width} height={portrait.height}
+      alt={decorative ? "" : `Retrato de ${name}`} />
   </div>;
 }
 
@@ -40,7 +37,7 @@ export function MemberShowcase() {
     <div className="wrap">
       <div className={styles.intro} data-enter>
         <h2 id="members-heading">A equipe NexusTech</h2>
-        <p>Conheça quem participou dos trabalhos reunidos neste acervo.</p>
+        <p>Do laboratório de Arduino à apresentação do Nexly, conheça quem deu forma a cada projeto.</p>
       </div>
       <MemberList />
       <a className={styles.allLink} href={sitePath("/equipe/")}>Conhecer a equipe <span aria-hidden="true">↗</span></a>

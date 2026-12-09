@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <p>Portfólio de uma equipe do Técnico em Desenvolvimento de Sistemas do SENAI.</p>
         </div>
         <nav aria-label="Navegação do rodapé">
-          <a href={sitePath("/#projetos")}>Projetos</a><a href={sitePath("/#equipe")}>Equipe</a><a href={sitePath("/#sobre")}>Sobre</a>
+          <a href={sitePath("/#projetos")}>Projetos</a><a href={sitePath("/#equipe")}>Equipe</a><a href={sitePath("/#sobre")}>Sobre</a><a href={sitePath("/como-foi-feito/")}>Como foi feito</a>
         </nav>
         <nav aria-label="Links externos">
           <a href={`${github}/NexusTech`}>Repositório do site <span aria-hidden="true">↗</span></a>

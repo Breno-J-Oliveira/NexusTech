@@ -1,3 +1,4 @@
+import { AboutGallery } from "../../components/about-screen";
 import { projects } from "../../content";
 import { ProjectImage } from "../../components/project-image";
 import { pageMetadata, projectPath, sitePath } from "../../lib/site";
@@ -23,8 +24,6 @@ const moments = [
 ];
 
 export default function AboutPage() {
-  const firstProject = projects.find(({ slug }) => slug === "arduino");
-
   return (
     <article>
       <header className={styles.hero}>
@@ -33,24 +32,20 @@ export default function AboutPage() {
             <p className={styles.kicker}>Sobre a NexusTech</p>
             <h1>Da primeira maquete ao TCC.</h1>
             <p className={styles.lead}>
-              Breno J. Oliveira criou a NexusTech como empresa fictícia para os
+              A NexusTech surgiu como uma empresa fictícia nos
               trabalhos em equipe do curso Técnico em Desenvolvimento de Sistemas do SENAI.
             </p>
             <p>
-              O primeiro projeto começou na bancada. Em uma maquete de cruzamento,
-              a equipe testou como LEDs, botões e sensores reagiam ao código.
-              Este acervo reúne o que desenvolvemos a partir daquela experiência.
+              Nossa primeira pergunta foi como dar a vez ao pedestre em um cruzamento.
+              Testamos o código com botões, sensores e LEDs numa maquete.
+              Mais tarde, no Nexly, o desafio passou a ser acompanhar um
+              atendimento da marcação de horário até a baixa no estoque.
             </p>
             <a className={styles.heroLink} href="#trajetoria">
               Ver a linha do tempo <span aria-hidden="true">↓</span>
             </a>
           </div>
-          {firstProject && (
-            <figure className={styles.heroImage}>
-              <ProjectImage media={firstProject.hero} eager />
-              <figcaption>{firstProject.hero.caption}</figcaption>
-            </figure>
-          )}
+          <AboutGallery eager />
         </div>
       </header>
 
